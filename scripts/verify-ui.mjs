@@ -77,6 +77,8 @@ const report = [];
       for (const [label, route] of [
         ["home", "/"],
         ["cargo", "/pr-cargo/"],
+        ["education", "/pr-education/"],
+        ["perfume", "/pr-perfume/"],
         ["contact", "/contact/"],
       ]) {
         await page.goto(origin + base + route, { waitUntil: "networkidle" });
@@ -137,12 +139,7 @@ const report = [];
           1,
           `${name}/${label}: one h1`,
         );
-        const expectedActive =
-          label === "home"
-            ? "/"
-            : label === "cargo"
-              ? "/pr-cargo/"
-              : "/contact/";
+        const expectedActive = route;
         const activeLink = page.locator(
           name === "desktop"
             ? '.desktop-nav a[aria-current="page"]'

@@ -1,11 +1,14 @@
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import Link from "next/link";
 import TikTokPost from "@/components/TikTokPost";
 import {
   ArrowRight,
   ArrowUpRight,
+  Award,
+  Building2,
   Check,
   Globe,
+  GraduationCap,
   Languages,
   MapPin,
   MessageCircle,
@@ -15,72 +18,160 @@ import {
   Plane,
   ShieldCheck,
   Ship,
+  Sparkles,
   Ticket,
   TrendingUp,
   Truck,
+  type LucideIcon,
 } from "lucide-react";
 import Mascot from "@/app/assets/images/mascot-telescope-box.png";
 import MascotLaptop from "@/app/assets/images/mascot-laptop.png";
+import MascotEducation from "@/app/assets/images/mascot-pr-travel-labtop.png";
+import MascotPerfume from "@/app/assets/images/mascot-business.png";
+import LogoCargo from "@/app/assets/images/logo-cargo-new.png";
+import LogoTravel from "@/app/assets/images/logo-travel-new.png";
 import IconTransport from "@/app/assets/images/icon-transport.png";
 import IconTax from "@/app/assets/images/icon-tax.png";
 import IconWarehouse from "@/app/assets/images/icon-warehouse.png";
 import TravelScene from "@/app/assets/images/home-banner-main.jpg";
 import { LINE_URL, PHONE, TIKTOK_URL, TRAVEL_URL } from "@/app/utils/site";
 
+type BusinessUnit = {
+  id: string;
+  name: string;
+  badge: string;
+  summary: string;
+  href: string;
+  external: boolean;
+  cta: string;
+  logo?: StaticImageData;
+  mascot?: StaticImageData;
+  icon: LucideIcon;
+  tone: "cargo" | "travel" | "education" | "perfume";
+};
+
+const businessUnits: BusinessUnit[] = [
+  {
+    id: "pr-cargo",
+    name: "PR Cargo",
+    badge: "ขนส่ง & นำเข้า",
+    summary: "นำเข้าสินค้าจีน–ไทย ทางรถและทางเรือ พร้อมเคลียร์ภาษีครบวงจร",
+    href: "/pr-cargo",
+    external: false,
+    cta: "ดูบริการ",
+    logo: LogoCargo,
+    icon: Truck,
+    tone: "cargo",
+  },
+  {
+    id: "pr-travel",
+    name: "PR Travel",
+    badge: "ท่องเที่ยว & ดูงาน",
+    summary: "ทัวร์ดูงานแฟร์ จีน–ไทย ล่ามเจรจาธุรกิจ และจัดกรุ๊ปส่วนตัว",
+    href: TRAVEL_URL,
+    external: true,
+    cta: "ไปเว็บไซต์",
+    logo: LogoTravel,
+    icon: Plane,
+    tone: "travel",
+  },
+  {
+    id: "pr-education",
+    name: "PR Education",
+    badge: "เรียนต่อจีน",
+    summary: "แนะแนวศึกษาต่อจีน คอร์สภาษา ยื่นทุน และดูแลวีซ่านักเรียน",
+    href: "/pr-education",
+    external: false,
+    cta: "ดูรายละเอียด",
+    mascot: MascotEducation,
+    icon: GraduationCap,
+    tone: "education",
+  },
+  {
+    id: "pr-perfume",
+    name: "PR Perfume",
+    badge: "Coming Soon",
+    summary: "ธุรกิจน้ำหอมภายใต้ PR Global Group เตรียมเปิดตัวเร็ว ๆ นี้",
+    href: "/pr-perfume",
+    external: false,
+    cta: "เร็ว ๆ นี้",
+    mascot: MascotPerfume,
+    icon: Sparkles,
+    tone: "perfume",
+  },
+];
+
 const cargoServices = [
   {
     image: IconTransport,
     title: "ขนส่งด่วน ทางรถ / เรือ",
-    text: "บริการขนส่งสินค้าจากจีนมาไทย มีทั้งทางรถ (3–5 วัน) และทางเรือ (12–15 วัน) ปิดตู้ทุกวัน",
+    text: "ทางรถ 3–5 วัน · ทางเรือ 12–15 วัน ปิดตู้ทุกวัน",
   },
   {
     image: IconTax,
     title: "เคลียร์ภาษี แบบเหมา",
-    text: "หมดกังวลเรื่องภาษีนำเข้า ด้วยบริการเคลียร์ภาษีแบบเหมาจ่าย กิโล / คิว จบในราคาเดียว",
+    text: "เหมาจ่าย กิโล / คิว จบในราคาเดียว ไม่บานปลาย",
   },
   {
     image: IconWarehouse,
     title: "โกดังพักสินค้า 2 ประเทศ",
-    text: "มีจุดรับสินค้าขนาดใหญ่ทั้งที่กวางโจวและกรุงเทพฯ พร้อมระบบติดตามสินค้า",
+    text: "จุดรับสินค้าขนาดใหญ่ที่กวางโจวและกรุงเทพฯ",
   },
 ];
 const advantages = [
   {
     icon: Monitor,
-    title: "ระบบติดตาม Real-time 24 ชม.",
-    text: "รู้สถานะสินค้าของคุณทุกขั้นตอน ผ่านระบบออนไลน์",
+    title: "ติดตามสถานะ Real-time 24 ชม.",
+    text: "เช็กสถานะสินค้าได้ทุกขั้นตอนผ่านระบบออนไลน์",
   },
   {
     icon: TrendingUp,
-    title: "ราคาที่คุ้มค่า สำหรับ SME",
-    text: "เราเข้าใจธุรกิจคุณ ด้วยเรทราคาพิเศษที่ช่วยลดต้นทุนและเพิ่มกำไร",
+    title: "เรทราคาคุ้มค่า สำหรับ SME",
+    text: "ช่วยลดต้นทุนและเพิ่มกำไรให้ธุรกิจคุณ",
   },
   {
     icon: ShieldCheck,
     title: "รับประกันสินค้า ปลอดภัย 100%",
-    text: "ดูแลสินค้าของคุณเหมือนของเราเอง",
+    text: "ดูแลสินค้าทุกชิ้นอย่างใส่ใจเหมือนของเราเอง",
   },
 ];
 const travelServices = [
   {
     icon: Ticket,
     title: "ทัวร์ดูงานแสดงสินค้า",
-    text: "บริการพาทัวร์งานแฟร์ระดับโลก พร้อมให้คำแนะนำตลอดทริป",
+    text: "พาทัวร์งานแฟร์ระดับโลก พร้อมคำแนะนำตลอดทริป",
   },
   {
     icon: Languages,
     title: "ล่ามเจรจาธุรกิจ",
-    text: "สื่อสารอย่างมั่นใจ ด้วยล่ามมืออาชีพช่วยเจรจาการค้าให้คุณได้เปรียบที่สุด",
+    text: "ล่ามมืออาชีพช่วยเจรจาการค้าให้คุณได้เปรียบ",
   },
   {
     icon: Plane,
     title: "จองตั๋วและที่พัก",
-    text: "บริการจองตั๋วเครื่องบินและโรงแรมที่พัก ครบจบในที่เดียว",
+    text: "จัดการตั๋วเครื่องบินและโรงแรมครบจบในที่เดียว",
   },
   {
     icon: Globe,
     title: "จัดทริป Private Group",
-    text: "ออกแบบโปรแกรมท่องเที่ยวสำหรับครอบครัวหรือกลุ่มเพื่อนตามใจคุณ",
+    text: "ออกแบบโปรแกรมท่องเที่ยวส่วนตัวตามใจคุณ",
+  },
+];
+const educationHighlights = [
+  {
+    icon: GraduationCap,
+    title: "เรียนต่อปริญญาตรี–โท–เอก",
+    text: "แนะแนวเลือกมหาวิทยาลัยชั้นนำในจีนที่ตรงกับเป้าหมายของคุณ",
+  },
+  {
+    icon: Languages,
+    title: "คอร์สภาษาจีน & Summer Camp",
+    text: "หลักสูตรภาษาจีนระยะสั้น–ยาว และค่ายแลกเปลี่ยนวัฒนธรรมในจีน",
+  },
+  {
+    icon: Award,
+    title: "ยื่นขอทุนการศึกษา & วีซ่า",
+    text: "ดูแลเอกสารสมัครเรียน ยื่นทุน และวีซ่านักเรียนครบจบในที่เดียว",
   },
 ];
 const videos = [
@@ -95,6 +186,10 @@ export default function Home() {
       <section className="home-hero">
         <div className="site-container hero-grid">
           <div className="hero-copy">
+            <div className="hero-badge">
+              <Building2 size={16} />
+              <span>PR GLOBAL GROUP (PRGB)</span>
+            </div>
             <h1>
               เชื่อมต่อโลกธุรกิจ
               <br />
@@ -103,26 +198,19 @@ export default function Home() {
               ของคุณ
             </h1>
             <p>
-              จากสินค้าที่คุณเลือก สู่โอกาสที่คุณมองหา
+              กลุ่มบริษัท <strong>PRGB</strong> ดูแลครบจบทั้งนำเข้าสินค้าจีน–ไทย
               <br className="desktop-break" />
-              บริการนำเข้าจีน–ไทย และท่องเที่ยว / ดูงานครบวงจร
-              <br className="desktop-break" />
-              ดูแลทุกขั้นตอน ไปด้วยกันกับ PR Global Group
+              ท่องเที่ยวดูงาน แนะแนวเรียนต่อจีน และธุรกิจน้ำหอม
             </p>
             <div className="hero-actions">
-              <Link href="/pr-cargo" className="button button-primary">
+              <a href="#prgb-businesses" className="button button-primary">
+                4 ธุรกิจในเครือ PRGB
+                <ArrowRight size={18} />
+              </a>
+              <Link href="/pr-cargo" className="button button-outline">
                 บริการ PR Cargo
                 <ArrowRight size={18} />
               </Link>
-              <a
-                href={TRAVEL_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="button button-outline"
-              >
-                ไปเว็บไซต์ PR Travel
-                <ArrowUpRight size={18} />
-              </a>
             </div>
             <div className="hero-reassurance">
               <ShieldCheck size={18} />
@@ -162,7 +250,7 @@ export default function Home() {
                 <PackageCheck size={21} />
                 จากต้นทาง ถึงมือคุณ
               </span>
-              <span>PR CARGO</span>
+              <span>PR GLOBAL GROUP</span>
             </div>
           </div>
         </div>
@@ -177,13 +265,151 @@ export default function Home() {
               ขนส่งทางเรือ<span>12–15 วัน</span>
             </span>
             <span>
-              <ShieldCheck />
-              ดูแลพิธีการศุลกากร
+              <GraduationCap />
+              แนะแนวเรียนต่อจีน
             </span>
             <span>
-              <Plane />
-              ท่องเที่ยวและดูงาน
+              <Sparkles />
+              PR Perfume<span>Coming Soon</span>
             </span>
+          </div>
+        </div>
+      </section>
+
+      <section id="prgb-businesses" className="section-pad section-soft">
+        <div className="site-container">
+          <div className="prgb-intro-header">
+            <div>
+              <span className="eyebrow-tag">WHO WE ARE</span>
+              <h2>
+                <span className="text-brand">PRGB</span> ทำอะไรบ้าง?
+              </h2>
+            </div>
+            <p>
+              เราเชื่อมโยงโอกาสไทย–จีนอย่างครบวงจร ผ่าน{" "}
+              <strong>4 ธุรกิจหลักในเครือ</strong>
+            </p>
+          </div>
+
+          <div className="business-unit-grid">
+            {businessUnits.map(
+              ({
+                id,
+                name,
+                summary,
+                href,
+                external,
+                cta,
+                logo,
+                mascot,
+                icon: Icon,
+                tone,
+              }) => {
+                const cardContent = (
+                  <>
+                    <div className="business-unit-visual">
+                      {logo ? (
+                        <Image
+                          src={logo}
+                          alt={`โลโก้ ${name}`}
+                          width={220}
+                          height={220}
+                          sizes="(max-width: 760px) 130px, 220px"
+                          className="business-unit-logo"
+                        />
+                      ) : mascot ? (
+                        <Image
+                          src={mascot}
+                          alt={`มาสคอต ${name}`}
+                          width={220}
+                          height={220}
+                          sizes="(max-width: 760px) 130px, 220px"
+                          className="business-unit-mascot"
+                        />
+                      ) : (
+                        <Icon size={48} />
+                      )}
+                    </div>
+                    <h3>{name}</h3>
+                    <p className="business-unit-desc">{summary}</p>
+                    <div className="business-unit-footer">
+                      <span className="business-unit-cta">
+                        {cta}
+                        {external ? (
+                          <ArrowUpRight size={17} />
+                        ) : (
+                          <ArrowRight size={17} />
+                        )}
+                      </span>
+                    </div>
+                  </>
+                );
+
+                return external ? (
+                  <a
+                    key={id}
+                    href={href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`business-unit-card tone-${tone}`}
+                    aria-label={name}
+                  >
+                    {cardContent}
+                  </a>
+                ) : (
+                  <Link
+                    key={id}
+                    href={href}
+                    className={`business-unit-card tone-${tone}`}
+                    aria-label={name}
+                  >
+                    {cardContent}
+                  </Link>
+                );
+              },
+            )}
+          </div>
+        </div>
+      </section>
+
+      <section id="education" className="section-pad education-home-section">
+        <div className="site-container confidence-grid">
+          <div className="confidence-art">
+            <Image
+              src={MascotEducation}
+              alt="มาสคอต PR Education พร้อมแนะแนวศึกษาต่อประเทศจีน"
+              width={400}
+              height={400}
+              sizes="(max-width: 760px) 80vw, 34vw"
+            />
+            <div className="confidence-caption">
+              ดูแลตั้งแต่เตรียมตัว จนถึงรั้วมหาวิทยาลัยในจีน
+            </div>
+          </div>
+          <div className="confidence-copy">
+            <h2>
+              วางแผนเรียนต่อจีน
+              <br />
+              กับ <span className="text-brand">PR Education</span>
+            </h2>
+            <p className="section-intro">
+              ที่ปรึกษาศึกษาต่อประเทศจีนครบวงจร ดูแลใส่ใจทุกขั้นตอน
+            </p>
+            <div className="advantage-list">
+              {educationHighlights.map(({ icon: Icon, title, text }) => (
+                <div key={title}>
+                  <Icon size={24} />
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+            <Link href="/pr-education" className="text-link">
+              ดูหลักสูตรและบริการ PR Education
+              <ArrowRight size={18} />
+            </Link>
           </div>
         </div>
       </section>
@@ -222,13 +448,6 @@ export default function Home() {
                 </div>
                 <h3>{title}</h3>
                 <p>{text}</p>
-                <Link
-                  href="/pr-cargo"
-                  className="service-more"
-                  aria-label={`รายละเอียด${title}`}
-                >
-                  <ArrowUpRight size={20} />
-                </Link>
               </article>
             ))}
           </div>

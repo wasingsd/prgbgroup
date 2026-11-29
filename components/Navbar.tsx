@@ -3,14 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRight, Menu, MessageCircle, Phone, X } from "lucide-react";
+import { ArrowUpRight, Menu, MessageCircle, X } from "lucide-react";
 import BrandLogo from "./BrandLogo";
-import { CARGO_URL, LINE_URL, PHONE, TRAVEL_URL } from "@/app/utils/site";
+import { CARGO_URL, LINE_URL, TRAVEL_URL } from "@/app/utils/site";
 
 const links = [
   { href: "/", label: "หน้าแรก", external: false },
   { href: "/pr-cargo", label: "PR Cargo", external: false },
   { href: TRAVEL_URL, label: "PR Travel", external: true },
+  { href: "/pr-education", label: "PR Education", external: false },
+  { href: "/pr-perfume", label: "PR Perfume", external: false },
   { href: "/contact", label: "ติดต่อเรา", external: false },
 ];
 
@@ -36,19 +38,6 @@ export default function Navbar() {
       <a className="skip-link" href="#main-content">
         ข้ามไปยังเนื้อหา
       </a>
-      <div className="utility-bar">
-        <div className="site-container utility-inner">
-          <span>เชื่อมต่อธุรกิจและการเดินทาง จีน–ไทย</span>
-          <div>
-            <a href={`tel:${PHONE}`}>
-              <Phone size={13} /> {PHONE}
-            </a>
-            <a href={LINE_URL} target="_blank" rel="noopener noreferrer">
-              <MessageCircle size={13} /> LINE: @prcargo
-            </a>
-          </div>
-        </div>
-      </div>
       <div className="site-container nav-inner">
         <Link
           href="/"

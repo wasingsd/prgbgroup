@@ -20,21 +20,22 @@ export default function Footer() {
               <BrandLogo />
             </Link>
             <p>
-              กลุ่มบริษัทให้บริการขนส่งนำเข้าสินค้าจีน–ไทย
+              กลุ่มบริษัทผู้ให้บริการครบวงจร ขนส่งนำเข้าสินค้าจีน–ไทย (PR Cargo)
               <br />
-              และบริการท่องเที่ยว / ดูงานแบบครบวงจร
+              ท่องเที่ยวและดูงาน (PR Travel) แนะแนวศึกษาต่อจีน (PR Education)
               <br />
-              โปร่งใส รวดเร็ว และเป็นกันเอง
+              และธุรกิจน้ำหอมครบวงจร (PR Perfume)
             </p>
           </div>
           <div>
-            <h2>บริการของเรา</h2>
+            <h2>ธุรกิจในเครือ PRGB</h2>
             <Link href="/pr-cargo">PR Cargo · นำเข้าสินค้า</Link>
             <a href={TRAVEL_URL} target="_blank" rel="noopener noreferrer">
               PR Travel · ท่องเที่ยว
               <ArrowUpRight size={14} />
             </a>
-            <Link href="/#travel">ทัวร์ดูงานและเจรจาธุรกิจ</Link>
+            <Link href="/pr-education">PR Education · เรียนต่อจีน</Link>
+            <Link href="/pr-perfume">PR Perfume · น้ำหอม (Coming Soon)</Link>
             <a href={CARGO_URL} target="_blank" rel="noopener noreferrer">
               ตรวจสอบสถานะพัสดุ
               <ArrowUpRight size={14} />
@@ -43,6 +44,7 @@ export default function Footer() {
           <div>
             <h2>รู้จัก PR Global</h2>
             <Link href="/">หน้าแรก</Link>
+            <Link href="/#prgb-businesses">4 กลุ่มธุรกิจในเครือ</Link>
             <Link href="/#about">เกี่ยวกับเรา</Link>
             <Link href="/#updates">อัปเดตและประสบการณ์จริง</Link>
             <Link href="/contact">ติดต่อเรา</Link>

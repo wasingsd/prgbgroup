@@ -1,0 +1,289 @@
+import Image from "next/image";
+import Link from "next/link";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Award,
+  BookOpen,
+  Check,
+  Compass,
+  FileCheck,
+  GraduationCap,
+  Languages,
+  MessageCircle,
+  Phone,
+  Users,
+} from "lucide-react";
+import MascotEducation from "@/app/assets/images/mascot-pr-travel-labtop.png";
+import MascotGuide from "@/app/assets/images/mascot-pr-travel-guide.png";
+import { LINE_URL, PHONE } from "@/app/utils/site";
+
+const educationServices = [
+  {
+    icon: GraduationCap,
+    title: "แนะแนวเรียนต่อปริญญาตรี–โท–เอก",
+    text: "วางแผนเลือกมหาวิทยาลัยและสาขาวิชาชั้นนำในประเทศจีนที่ตรงกับเป้าหมายและความถนัด พร้อมดูแลการสมัครทุกขั้นตอน",
+  },
+  {
+    icon: Languages,
+    title: "คอร์สเรียนภาษาจีนระยะสั้น–ยาว",
+    text: "หลักสูตรปรับพื้นฐานและพัฒนาทักษะภาษาจีนเข้มข้น (HSK) ณ มหาวิทยาลัยในประเทศจีน เหมาะสำหรับผู้เริ่มต้นและผู้ที่ต้องการต่อยอดธุรกิจ",
+  },
+  {
+    icon: Compass,
+    title: "Summer / Winter Camp ประเทศจีน",
+    text: "ค่ายทัศนศึกษาและแลกเปลี่ยนวัฒนธรรมในจีน เปิดโลกทัศน์ ฝึกภาษาในสถานการณ์จริง พร้อมทีมงานดูแลอย่างใกล้ชิดตลอดโครงการ",
+  },
+  {
+    icon: Award,
+    title: "ยื่นขอทุนการศึกษา & วีซ่านักเรียน",
+    text: "ให้คำปรึกษาเตรียมพอร์ตโฟลิโอ ยื่นขอทุนรัฐบาลจีนและทุนมหาวิทยาลัย พร้อมจัดการเอกสารและวีซ่านักเรียนครบจบในที่เดียว",
+  },
+];
+
+const educationSteps = [
+  {
+    title: "ปรึกษาและประเมินเป้าหมายฟรี",
+    text: "พูดคุยกับทีมที่ปรึกษา PR Education เพื่อค้นหาหลักสูตร มหาวิทยาลัย เมือง และงบประมาณที่เหมาะสมที่สุดสำหรับคุณ",
+  },
+  {
+    title: "เตรียมเอกสารและยื่นสมัครเรียน / ขอทุน",
+    text: "ทีมงานช่วยตรวจสอบ แปลเอกสาร ยื่นใบสมัคร และเตรียมความพร้อมสำหรับการสัมภาษณ์อย่างมืออาชีพ",
+  },
+  {
+    title: "ดำเนินการวีซ่าและเตรียมตัวก่อนเดินทาง",
+    text: "ดูแลการขอวีซ่านักเรียน จองตั๋วเครื่องบิน ปฐมนิเทศก่อนเดินทาง และประสานงานการรับเข้าหอพักในมหาวิทยาลัยจีน",
+  },
+];
+
+const highlights = [
+  "เครือข่ายมหาวิทยาลัยชั้นนำในเมืองหลักของจีน เช่น กวางโจว ปักกิ่ง เซี่ยงไฮ้ คุณหมิง และเฉิงตู",
+  "ทีมงานมีประสบการณ์ตรง เข้าใจระบบการศึกษาและการใช้ชีวิตในประเทศจีน",
+  "ดูแลครบวงจรตั้งแต่ยังไม่มีพื้นฐานภาษาจีน จนถึงวันเดินทางเข้าเรียน",
+  "ผู้ปกครองอุ่นใจ มีทีมประสานงานทั้งในไทยและจีนคอยช่วยเหลือ",
+];
+
+export default function PrEducationPage() {
+  return (
+    <>
+      <section className="cargo-hero">
+        <div className="site-container cargo-hero-grid">
+          <div>
+            <div className="hero-badge">
+              <GraduationCap size={16} />
+              <span>PR EDUCATION · แนะแนวศึกษาต่อประเทศจีนครบวงจร</span>
+            </div>
+            <h1 className="education-hero-title">
+              เปิดประตูสู่อนาคต
+              <br />
+              <span className="text-brand">กับการศึกษาต่อประเทศจีน</span>
+            </h1>
+            <p>
+              <strong>PR Education</strong>{" "}
+              ภายใต้กลุ่มบริษัท PR Global Group (PRGB)
+              บริการให้คำปรึกษาและแนะแนวเรียนต่อประเทศจีนทุกระดับชั้น
+              คอร์สเรียนภาษาจีน และค่ายแคมป์การศึกษา
+              ดูแลครบทุกขั้นตอนตั้งแต่การวางแผน ยื่นขอทุน เอกสารวีซ่า
+              จนถึงรั้วมหาวิทยาลัย
+            </p>
+            <div className="hero-actions">
+              <a
+                href={LINE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="button button-primary"
+              >
+                ปรึกษาวางแผนเรียนต่อฟรี
+                <MessageCircle size={18} />
+              </a>
+              <a href="#education-services" className="button button-outline">
+                ดูหลักสูตรและบริการ
+                <ArrowRight size={18} />
+              </a>
+            </div>
+            <div className="cargo-route">
+              <span>วางแผนหลักสูตร</span>
+              <span aria-hidden="true">————</span>
+              <GraduationCap size={20} />
+              <span aria-hidden="true">————</span>
+              <span>มหาวิทยาลัยชั้นนำในจีน</span>
+            </div>
+          </div>
+          <div className="cargo-hero-art">
+            <Image
+              src={MascotEducation}
+              alt="มาสคอต PR Education พร้อมแนะแนวการศึกษาต่อประเทศจีน"
+              width={420}
+              height={420}
+              priority
+              sizes="(max-width: 760px) 85vw, 38vw"
+            />
+            <span>
+              <BookOpen size={19} />
+              ดูแลตั้งแต่เตรียมตัว จนถึงรั้วมหาวิทยาลัย
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <section id="education-services" className="section-pad">
+        <div className="site-container">
+          <div className="section-heading">
+            <h2>
+              บริการด้านการศึกษา
+              <br />
+              <span className="text-brand">ที่ออกแบบเพื่อเป้าหมายของคุณ</span>
+            </h2>
+            <p>
+              ไม่ว่าจะต้องการเรียนภาษา ศึกษาต่อระดับปริญญา หรือเปิดประสบการณ์ในจีน
+              เราพร้อมดูแลทุกขั้นตอน
+            </p>
+          </div>
+          <div className="cargo-services cargo-services-four">
+            {educationServices.map(({ icon: Icon, title, text }) => (
+              <article className="cargo-service" key={title}>
+                <div className="unit-icon-badge">
+                  <Icon size={28} />
+                </div>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad section-soft">
+        <div className="site-container confidence-grid">
+          <div className="confidence-art">
+            <Image
+              src={MascotGuide}
+              alt="มาสคอต PR Education ผู้นำทางสู่โอกาสทางการศึกษาในประเทศจีน"
+              width={380}
+              height={380}
+              sizes="(max-width: 760px) 80vw, 34vw"
+            />
+            <div className="confidence-caption">
+              ที่ปรึกษาที่คุณไว้วางใจได้ทุกก้าว
+            </div>
+          </div>
+          <div className="confidence-copy">
+            <h2>
+              ทำไมต้องวางแผนเรียนต่อจีน
+              <br />
+              กับ <span className="text-brand">PR Education</span>
+            </h2>
+            <p className="section-intro">
+              เราผสานความเชี่ยวชาญด้านภาษา วัฒนธรรม และเครือข่ายในประเทศจีนของ
+              PR Global Group เพื่อให้นักเรียนและผู้ปกครองมั่นใจได้มากที่สุด
+            </p>
+            <ul className="unit-check-list">
+              {highlights.map((item) => (
+                <li key={item}>
+                  <Check size={18} />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+            <div className="hero-actions">
+              <a
+                href={LINE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="button button-primary"
+              >
+                สอบถามทุนและมหาวิทยาลัย
+                <ArrowUpRight size={18} />
+              </a>
+              <Link href="/contact" className="button button-outline">
+                ฝากข้อมูลให้ติดต่อกลับ
+                <ArrowRight size={18} />
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-pad">
+        <div className="site-container process-grid">
+          <div className="process-intro">
+            <h2>
+              เริ่มต้นเส้นทางเรียนต่อจีน
+              <br />
+              <span className="text-brand">ใน 3 ขั้นตอนง่าย ๆ</span>
+            </h2>
+            <p>
+              ลดความยุ่งยากเรื่องเอกสารและการติดต่อมหาวิทยาลัยในจีน
+              ให้ทีมงานมืออาชีพช่วยดูแลคุณ
+            </p>
+            <div className="unit-highlight-box">
+              <div>
+                <FileCheck size={22} />
+                <div>
+                  <strong>ดูแลเอกสารครบถ้วน</strong>
+                  <p>ตรวจเช็กใบสมัคร แปลเอกสาร และยื่นวีซ่าอย่างแม่นยำ</p>
+                </div>
+              </div>
+              <div>
+                <Users size={22} />
+                <div>
+                  <strong>มีทีมงานประสานงาน</strong>
+                  <p>พร้อมให้คำแนะนำทั้งก่อนเดินทางและระหว่างศึกษาในจีน</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div>
+            <ol className="process-steps">
+              {educationSteps.map(({ title, text }, index) => (
+                <li key={title}>
+                  <span className="step-number">{index + 1}</span>
+                  <div>
+                    <h3>{title}</h3>
+                    <p>{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <a
+              href={LINE_URL}
+              className="button button-primary"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ทัก LINE ปรึกษาทีมงาน PR Education
+              <ArrowUpRight size={18} />
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section className="contact-banner">
+        <div className="site-container contact-banner-inner">
+          <div>
+            <h2>พร้อมเริ่มต้นวางแผนเรียนต่อประเทศจีนหรือยัง?</h2>
+            <p>
+              ปรึกษาหลักสูตร ทุนการศึกษา และค่าใช้จ่ายเบื้องต้นกับทีมงาน PR
+              Education ได้ฟรี
+            </p>
+          </div>
+          <div className="banner-actions">
+            <a
+              href={LINE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button button-white"
+            >
+              ปรึกษาผ่าน LINE
+              <MessageCircle size={18} />
+            </a>
+            <a href={`tel:${PHONE}`} className="banner-phone">
+              <Phone size={18} />
+              {PHONE}
+            </a>
+          </div>
+        </div>
+      </section>
+    </>
+  );
+}
