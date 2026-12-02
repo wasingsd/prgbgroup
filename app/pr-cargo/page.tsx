@@ -13,6 +13,7 @@ import IconTransport from "@/app/assets/images/icon-transport.png";
 import IconTax from "@/app/assets/images/icon-tax.png";
 import IconWarehouse from "@/app/assets/images/icon-warehouse.png";
 import Mascot from "@/app/assets/images/mascot-laptop.png";
+import ShippingCalculator from "@/components/ShippingCalculator";
 import { CARGO_URL, LINE_URL, PHONE } from "@/app/utils/site";
 import Platform1 from "@/app/assets/images/platform-1.png";
 import Platform2 from "@/app/assets/images/platform-2.png";
@@ -258,6 +259,7 @@ export default function PrCargoPage() {
               <a href={`tel:${PHONE}`}>{PHONE}</a>
             </p>
           </div>
+          <ShippingCalculator />
         </div>
       </section>
 
