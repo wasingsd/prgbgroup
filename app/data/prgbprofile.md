@@ -33,6 +33,7 @@
       "unit": "PR TRAVEL",
       "company_name_th": "บริษัท พีอาร์ โกลบอล ทราเวล กรุ๊ป จำกัด",
       "category": "Travel / Business Tour",
+      "line_url": "https://lin.ee/Zx6pv2I",
       "headline": "เพื่อนร่วมทางที่ดีที่สุดสำหรับทุกการเดินทางของคุณ",
       "key_services": [
         "บริการจัดทัวร์ครบวงจร (กรุ๊ปส่วนตัว / กรุ๊ปเหมา / ทริปเฉพาะกิจ)",
@@ -51,6 +52,7 @@
       "tagline_en": "Your Future, Beyond Borders.",
       "tagline_th": "เปิดประตูการศึกษา สู่อนาคตไร้พรมแดน",
       "partner": "CNBUDDY (ก้าวแรกสู่จีน มีบัดดี้อยู่ด้วย)",
+      "line_url": "https://lin.ee/VGQtnvIm",
       "brand_colors": {
         "primary_purple": "#6A1B9A",
         "secondary_purple": "#8E24AA",

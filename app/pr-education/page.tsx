@@ -19,7 +19,7 @@ import MascotEducationHero from "@/app/assets/images/mascot-education-hero.png";
 import MascotEducationBook from "@/app/assets/images/mascot-education-book.png";
 import EducationPosterGallery from "@/components/EducationPosterGallery";
 import { PR_EDU_BRAND } from "@/app/data/education";
-import { LINE_URL, PHONE } from "@/app/utils/site";
+import { EDU_LINE_URL, PHONE } from "@/app/utils/site";
 
 const educationServices = [
   {
@@ -105,7 +105,7 @@ export default function PrEducationPage() {
                 <ArrowRight size={18} />
               </a>
               <a
-                href={LINE_URL}
+                href={EDU_LINE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="button button-edu-outline"
@@ -157,7 +157,7 @@ export default function PrEducationPage() {
               </p>
             </div>
             <a
-              href={LINE_URL}
+              href={EDU_LINE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="text-link edu-text-link"
@@ -231,7 +231,7 @@ export default function PrEducationPage() {
             </ul>
             <div className="hero-actions">
               <a
-                href={LINE_URL}
+                href={EDU_LINE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="button button-edu"
@@ -290,7 +290,7 @@ export default function PrEducationPage() {
               ))}
             </ol>
             <a
-              href={LINE_URL}
+              href={EDU_LINE_URL}
               className="button button-edu"
               target="_blank"
               rel="noopener noreferrer"
@@ -313,7 +313,7 @@ export default function PrEducationPage() {
           </div>
           <div className="banner-actions">
             <a
-              href={LINE_URL}
+              href={EDU_LINE_URL}
               target="_blank"
               rel="noopener noreferrer"
               className="button button-edu-white"

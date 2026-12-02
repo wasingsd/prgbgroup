@@ -782,6 +782,13 @@ textarea {
 .button-edu:hover {
   background: var(--edu-secondary);
 }
+.button-travel {
+  color: white;
+  background: #0d6e78;
+}
+.button-travel:hover {
+  background: #09545c;
+}
 .button-edu-outline {
   border-color: #d8c0e6;
   background: white;
@@ -1716,6 +1723,97 @@ textarea {
   grid-template-columns: 0.85fr 1.35fr;
   gap: 75px;
   align-items: start;
+}
+.contact-grid-single {
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+}
+.contact-line-actions {
+  display: grid;
+  gap: 12px;
+  max-width: 440px;
+  margin-top: 24px;
+}
+.contact-line-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 13px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--foreground);
+  transition:
+    border-color 0.2s,
+    background-color 0.2s,
+    transform 0.2s;
+}
+.contact-line-card:hover {
+  transform: translateY(-1px);
+}
+.contact-line-icon {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+}
+.contact-line-card.tone-cargo .contact-line-icon {
+  background: var(--primary);
+}
+.contact-line-card.tone-cargo:hover {
+  border-color: var(--primary);
+  background: var(--blush);
+}
+.contact-line-card.tone-travel .contact-line-icon {
+  background: #0d6e78;
+}
+.contact-line-card.tone-travel:hover {
+  border-color: #0d6e78;
+  background: #f0f9fa;
+}
+.contact-line-card.tone-education .contact-line-icon {
+  background: var(--edu-primary);
+}
+.contact-line-card.tone-education:hover {
+  border-color: var(--edu-primary);
+  background: var(--edu-bg);
+}
+.contact-line-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.contact-line-text strong {
+  font-size: var(--text-body);
+  font-weight: 700;
+  line-height: 1.35;
+}
+.contact-line-text small {
+  font-size: var(--text-small);
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+.contact-line-arrow {
+  margin-left: auto;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+.contact-line-card.tone-cargo:hover .contact-line-arrow {
+  color: var(--primary);
+}
+.contact-line-card.tone-travel:hover .contact-line-arrow {
+  color: #0d6e78;
+}
+.contact-line-card.tone-education:hover .contact-line-arrow {
+  color: var(--edu-primary);
+}
+.contact-mascot-card {
+  background: var(--soft-bg);
+  border: 1px solid var(--border);
 }
 .contact-grid h2 {
   font-size: 1.65rem;

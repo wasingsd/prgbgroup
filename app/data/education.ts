@@ -10,6 +10,7 @@ export const PR_EDU_BRAND = {
   taglineEn: "Your Future, Beyond Borders.",
   taglineTh: "เปิดประตูการศึกษา สู่อนาคตไร้พรมแดน",
   partner: "CNBUDDY",
+  lineUrl: "https://lin.ee/VGQtnvIm",
   colors: {
     primary: "#6A1B9A",
     secondary: "#8E24AA",

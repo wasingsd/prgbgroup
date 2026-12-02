@@ -14,7 +14,7 @@ import {
   educationPosters,
   type EducationPoster,
 } from "@/app/data/education";
-import { LINE_URL } from "@/app/utils/site";
+import { EDU_LINE_URL } from "@/app/utils/site";
 
 type Props = {
   compact?: boolean;
@@ -83,7 +83,7 @@ export default function EducationPosterGallery({ compact = false }: Props) {
                     ))}
                   </ul>
                   <a
-                    href={LINE_URL}
+                    href={EDU_LINE_URL}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="button button-edu button-small edu-poster-cta"
@@ -135,7 +135,7 @@ export default function EducationPosterGallery({ compact = false }: Props) {
                 </span>
               </div>
               <a
-                href={LINE_URL}
+                href={EDU_LINE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="button button-edu button-small"
