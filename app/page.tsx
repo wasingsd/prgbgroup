@@ -26,14 +26,17 @@ import {
 } from "lucide-react";
 import Mascot from "@/app/assets/images/mascot-telescope-box.png";
 import MascotLaptop from "@/app/assets/images/mascot-laptop.png";
-import MascotEducation from "@/app/assets/images/mascot-pr-travel-labtop.png";
+import MascotEducationHero from "@/app/assets/images/mascot-education-hero.png";
 import MascotPerfume from "@/app/assets/images/mascot-business.png";
 import LogoCargo from "@/app/assets/images/logo-cargo-new.png";
 import LogoTravel from "@/app/assets/images/logo-travel-new.png";
+import LogoEducation from "@/app/assets/images/logo-education.png";
 import IconTransport from "@/app/assets/images/icon-transport.png";
 import IconTax from "@/app/assets/images/icon-tax.png";
 import IconWarehouse from "@/app/assets/images/icon-warehouse.png";
 import TravelScene from "@/app/assets/images/home-banner-main.jpg";
+import EducationPosterGallery from "@/components/EducationPosterGallery";
+import { PR_EDU_BRAND } from "@/app/data/education";
 import { LINE_URL, PHONE, TIKTOK_URL, TRAVEL_URL } from "@/app/utils/site";
 
 type BusinessUnit = {
@@ -79,11 +82,11 @@ const businessUnits: BusinessUnit[] = [
     id: "pr-education",
     name: "PR Education",
     badge: "เรียนต่อจีน",
-    summary: "แนะแนวศึกษาต่อจีน คอร์สภาษา ยื่นทุน และดูแลวีซ่านักเรียน",
+    summary: "เปิดประตูการศึกษา สู่อนาคตไร้พรมแดน · แนะแนวเรียนต่อจีนและ Summer Camp",
     href: "/pr-education",
     external: false,
     cta: "ดูรายละเอียด",
-    mascot: MascotEducation,
+    logo: LogoEducation,
     icon: GraduationCap,
     tone: "education",
   },
@@ -373,43 +376,68 @@ export default function Home() {
       </section>
 
       <section id="education" className="section-pad education-home-section">
-        <div className="site-container confidence-grid">
-          <div className="confidence-art">
-            <Image
-              src={MascotEducation}
-              alt="มาสคอต PR Education พร้อมแนะแนวศึกษาต่อประเทศจีน"
-              width={400}
-              height={400}
-              sizes="(max-width: 760px) 80vw, 34vw"
-            />
-            <div className="confidence-caption">
-              ดูแลตั้งแต่เตรียมตัว จนถึงรั้วมหาวิทยาลัยในจีน
+        <div className="site-container">
+          <div className="confidence-grid">
+            <div className="confidence-art edu-mascot-frame">
+              <Image
+                src={MascotEducationHero}
+                alt="มาสคอตอัลปากาชุดครุยสีม่วง–ทอง PR Education ถือหนังสือ PR EDU"
+                width={380}
+                height={380}
+                sizes="(max-width: 760px) 80vw, 34vw"
+              />
+              <div className="confidence-caption edu-caption">
+                {PR_EDU_BRAND.taglineTh}
+              </div>
+            </div>
+            <div className="confidence-copy">
+              <span className="eyebrow-tag text-edu">
+                PR EDUCATION GROUP · {PR_EDU_BRAND.taglineEn}
+              </span>
+              <h2>
+                เปิดประตูการศึกษา
+                <br />
+                กับ <span className="text-edu">PR Education</span>
+              </h2>
+              <p className="section-intro">
+                {PR_EDU_BRAND.nameTh} — แนะแนวเรียนต่อจีนและค่ายภาษาครบวงจร
+              </p>
+              <div className="advantage-list edu-advantage-list">
+                {educationHighlights.map(({ icon: Icon, title, text }) => (
+                  <div key={title}>
+                    <Icon size={24} />
+                    <div>
+                      <h3>{title}</h3>
+                      <p>{text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <Link href="/pr-education" className="text-link edu-text-link">
+                ดูหลักสูตรและโปรโมชัน PR Education ทั้งหมด
+                <ArrowRight size={18} />
+              </Link>
             </div>
           </div>
-          <div className="confidence-copy">
-            <h2>
-              วางแผนเรียนต่อจีน
-              <br />
-              กับ <span className="text-brand">PR Education</span>
-            </h2>
-            <p className="section-intro">
-              ที่ปรึกษาศึกษาต่อประเทศจีนครบวงจร ดูแลใส่ใจทุกขั้นตอน
-            </p>
-            <div className="advantage-list">
-              {educationHighlights.map(({ icon: Icon, title, text }) => (
-                <div key={title}>
-                  <Icon size={24} />
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                  </div>
-                </div>
-              ))}
+
+          <div className="home-edu-posters">
+            <div className="section-heading heading-split home-edu-posters-head">
+              <div>
+                <h3>
+                  โปรแกรม <span className="text-edu">Summer Camp 2027</span>{" "}
+                  ที่เปิดรับสมัคร
+                </h3>
+                <p>คลิกที่โปสเตอร์เพื่อขยายดูรายละเอียดเต็ม</p>
+              </div>
+              <Link
+                href="/pr-education#education-programs"
+                className="text-link edu-text-link"
+              >
+                ดูรายละเอียดทุกโปรแกรม
+                <ArrowRight size={18} />
+              </Link>
             </div>
-            <Link href="/pr-education" className="text-link">
-              ดูหลักสูตรและบริการ PR Education
-              <ArrowRight size={18} />
-            </Link>
+            <EducationPosterGallery compact />
           </div>
         </div>
       </section>

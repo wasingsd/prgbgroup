@@ -192,4 +192,21 @@ TikTok posts use the official `player/v1` iframe directly. Once visible, keep th
 - **Don't** introduce decorative shadows as a default surface treatment.
 - **Don't** copy the sibling site's contact details, claims, or branding into this design system.
 
+## Sub-brand: PR Global Education Group (PR Education)
+
+- **Official Name**: `PR Global Education Group Co.,Ltd` / `บริษัท พีอาร์ โกลบอล เอ็ดดูเคชั่น กรุ๊ป จำกัด` (Display: `PR EDUCATION GROUP` / `PR Education`)
+- **Taglines**: `Your Future, Beyond Borders.` · `เปิดประตูการศึกษา สู่อนาคตไร้พรมแดน`
+- **Mascot**: White alpaca in a purple and gold graduation robe and mortarboard cap holding a purple `PR EDU` book (`mascot-education-hero.png`, `mascot-education-book.png`).
+- **Logo**: Purple globe with graduation cap and open book framed by a gold crescent (`logo-education.png`, `logo-education-full.png`).
+- **Partner**: `CNBUDDY` (`ก้าวแรกสู่จีน มีบัดดี้อยู่ด้วย`) for China study & camp programs.
+- **Brand Color Palette**:
+  - Primary Purple: `#6A1B9A`
+  - Secondary Purple: `#8E24AA`
+  - Gold Accent: `#FFD700`
+  - Soft Gold: `#F9E27D`
+  - Soft Lavender Surface: `#FFF7FB`
+  - Soft Pink Accent: `#FFD6E5`
+- **Usage**: Apply the PR Education purple-and-gold palette on `/pr-education` and PR Education highlight sections on the home page while preserving the site's shared Noto Sans Thai/Inter typography, pill actions, and white-led layout clarity.
+
+
 

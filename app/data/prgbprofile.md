@@ -42,6 +42,29 @@
       ],
       "strengths": ["จัดทริปยืดหยุ่น", "มีประสบการณ์เส้นทางจีน", "ดูแลเอกสาร/การเดินทาง", "เน้นความคุ้มค่าและประสบการณ์"],
       "primary_ctas": ["ให้เราออกแบบทริปให้คุณ", "ติดต่อสอบถาม", "ขอคำปรึกษาฟรี"]
+    },
+    {
+      "unit": "PR EDUCATION",
+      "company_name_en": "PR Global Education Group Co.,Ltd",
+      "company_name_th": "บริษัท พีอาร์ โกลบอล เอ็ดดูเคชั่น กรุ๊ป จำกัด",
+      "category": "Education / Study in China & Summer Camp",
+      "tagline_en": "Your Future, Beyond Borders.",
+      "tagline_th": "เปิดประตูการศึกษา สู่อนาคตไร้พรมแดน",
+      "partner": "CNBUDDY (ก้าวแรกสู่จีน มีบัดดี้อยู่ด้วย)",
+      "brand_colors": {
+        "primary_purple": "#6A1B9A",
+        "secondary_purple": "#8E24AA",
+        "gold": "#FFD700",
+        "soft_gold": "#F9E27D",
+        "lavender_bg": "#FFF7FB",
+        "soft_pink": "#FFD6E5"
+      },
+      "key_services": [
+        "เรียนจีน เที่ยวเฉิงตู 20 วัน 19 คืน (Chengdu International Studies University)",
+        "Summer Camp 2027 อู่โจวเรียน • เซินเจิ้นเที่ยว 10 วัน 9 คืน",
+        "อู่โจว เปิดโลกภาษาจีน 5 วัน 4 คืน (WUZHOU)",
+        "แนะแนวเรียนต่อปริญญาตรี–โท–เอก ยื่นขอทุนการศึกษา และวีซ่านักเรียน"
+      ]
     }
   ],
   "website_structure": {

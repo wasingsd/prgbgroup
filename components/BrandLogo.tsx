@@ -1,11 +1,11 @@
 import Image from "next/image";
-import Logo from "@/app/assets/images/logo-cargo-new.png";
+import Logo from "@/app/assets/images/logo-prgb-mark.png";
 
 export default function BrandLogo() {
   return (
     <span className="brand">
       <span className="brand-symbol">
-        <Image src={Logo} alt="" width={112} height={112} priority />
+        <Image src={Logo} alt="" width={52} height={52} priority />
       </span>
       <span className="brand-wordmark">
         <strong>
