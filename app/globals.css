@@ -23,6 +23,22 @@
 }
 @theme inline {
   --color-background: var(--background);
+  --color-brand-teal: #087f80;
+  --color-brand-teal-dark: #005653;
+  --color-brand-navy: #073b4c;
+  --color-brand-aqua: #39b7b0;
+  --color-brand-mint: #ddf3ef;
+  --color-brand-gold: #c6a453;
+  --color-brand-gold-light: #f3dea1;
+  --color-brand-cream: #fff8e7;
+  --color-brand-ink: #243d46;
+  --color-brand-muted: #52666c;
+  --color-brand-border: #d6e7e5;
+  --color-brand-star: #efb72f;
+  --color-brand-campaign-red: #d81926;
+  --shadow-soft: 0 4px 20px -2px rgba(8, 127, 128, 0.08);
+  --shadow-card: 0 8px 30px rgba(7, 59, 76, 0.06);
+  --shadow-hover: 0 14px 35px rgba(8, 127, 128, 0.14);
   --color-foreground: var(--foreground);
   --color-primary: var(--primary);
   --color-primary-hover: var(--primary-hover);
@@ -34,6 +50,7 @@ html {
   scroll-behavior: smooth;
   scroll-padding-top: 136px;
   color-scheme: light;
+  font-family: var(--font-sans);
 }
 body {
   --font-sans:
@@ -135,7 +152,7 @@ textarea {
   border-radius: 8px;
 }
 .site-container {
-  width: min(1240px, calc(100% - 96px));
+  width: min(1536px, calc(100% - 64px));
   margin-inline: auto;
 }
 .section-pad {
@@ -240,18 +257,55 @@ textarea {
   top: 10px;
 }
 .site-header {
+  --nav-accent: #d81926;
+  --nav-accent-hover: #a70f1b;
+  --nav-soft: #fff2f2;
+  --nav-border: #ffd6d9;
   position: sticky;
   top: 0;
   z-index: 50;
   background: white;
-  border-bottom: 1px solid var(--border);
+  border-bottom: 2px solid var(--nav-soft);
+  transition:
+    border-color 0.25s ease,
+    transform 0.28s ease;
+}
+.site-header.nav-hidden {
+  transform: translateY(-100%);
+}
+.site-header[data-theme="travel"] {
+  --nav-accent: #087f80;
+  --nav-accent-hover: #005653;
+  --nav-soft: #ddf3ef;
+  --nav-border: #a7dcd5;
+}
+.site-header[data-theme="education"] {
+  --nav-accent: #6a1b9a;
+  --nav-accent-hover: #4a148c;
+  --nav-soft: #f5e6fa;
+  --nav-border: #dfc0ec;
+}
+.site-header[data-theme="contact"] {
+  --nav-accent: #073b4c;
+  --nav-accent-hover: #042834;
+  --nav-soft: #e6f0f3;
+  --nav-border: #bfd6de;
 }
 .nav-inner {
-  min-height: 88px;
-  display: flex;
+  min-height: 86px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 24px;
+}
+.nav-inner > a:first-child {
+  justify-self: start;
+}
+.desktop-nav {
+  justify-self: center;
+}
+.nav-actions {
+  justify-self: end;
 }
 .brand {
   display: inline-flex;
@@ -279,13 +333,14 @@ textarea {
   line-height: 1.35;
 }
 .brand-wordmark strong {
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-size: 16px;
   font-weight: 800;
   letter-spacing: -0.04em;
 }
 .brand-wordmark strong span {
-  color: var(--primary);
+  color: var(--nav-accent, var(--primary));
+  transition: color 0.25s ease;
 }
 .brand-wordmark small {
   margin-top: 4px;
@@ -295,25 +350,52 @@ textarea {
 .desktop-nav {
   display: flex;
   align-items: center;
-  gap: 2px;
+  gap: 8px;
+  padding: 5px 6px;
+  background: #f8f9fa;
+  border: 1px solid var(--border);
+  border-radius: 999px;
 }
 .nav-link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
-  padding: 8px 11px;
-  font-size: var(--text-body);
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  font-size: 0.9375rem;
   font-weight: 600;
+  line-height: 1.25;
+  color: var(--foreground);
   border-radius: 999px;
+  border: 1px solid transparent;
   white-space: nowrap;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 .nav-link:hover {
-  background: var(--blush);
-  color: var(--primary);
+  background: var(--nav-soft);
+  color: var(--nav-accent);
+  border-color: var(--nav-border);
 }
 .nav-link.active {
-  background: var(--primary);
+  background: var(--nav-accent);
   color: white;
+  border-color: var(--nav-accent);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--nav-accent) 26%, transparent);
+}
+.site-header .button-primary {
+  background: var(--nav-accent);
+  border-color: var(--nav-accent);
+}
+.site-header .button-primary:hover {
+  background: var(--nav-accent-hover);
+  border-color: var(--nav-accent-hover);
+}
+.site-header .login-link:hover {
+  color: var(--nav-accent);
 }
 .nav-actions {
   display: flex;
@@ -335,7 +417,7 @@ textarea {
 }
 .eyebrow-tag {
   display: inline-block;
-  font-family: var(--font-inter), var(--font-sans);
+  font-family: var(--font-sans);
   font-size: var(--text-small);
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -528,8 +610,8 @@ textarea {
   border-radius: 10px;
 }
 .mobile-nav a[aria-current="page"] {
-  color: var(--primary);
-  background: var(--blush);
+  color: var(--nav-accent, var(--primary));
+  background: var(--nav-soft, var(--blush));
   font-weight: 700;
 }
 .mobile-actions {
@@ -601,7 +683,7 @@ textarea {
   justify-content: space-between;
   gap: 12px;
   padding-left: 24px;
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-size: var(--text-small);
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -651,7 +733,7 @@ textarea {
   font-weight: 600;
 }
 .hero-art-caption > span:last-child {
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   color: var(--primary);
   font-weight: 700;
   font-size: var(--text-small);
@@ -1163,7 +1245,7 @@ textarea {
   gap: 10px;
   color: white;
   background: linear-gradient(transparent, #171516ed);
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-size: 1.3rem;
   font-weight: 600;
 }
@@ -1267,7 +1349,7 @@ textarea {
 }
 .tiktok-player {
   position: relative;
-  aspect-ratio: 9 / 16;
+  height: 500px;
   background: #f0eeec;
 }
 .tiktok-player iframe {
@@ -1380,7 +1462,7 @@ textarea {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-size: var(--text-body);
 }
 .banner-decoration {
@@ -1590,7 +1672,7 @@ textarea {
 }
 .rate-card tbody td {
   font-weight: 600;
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
 }
 .rate-card tbody tr {
   border-bottom: 1px solid #eeecea;
@@ -1738,7 +1820,7 @@ textarea {
   background: transparent;
   padding: 10px 8px 10px 14px;
   color: var(--foreground);
-  font-family: var(--font-inter), var(--font-sans);
+  font-family: var(--font-sans);
   font-size: var(--text-body);
   font-variant-numeric: tabular-nums;
 }
@@ -1768,7 +1850,7 @@ textarea {
   color: var(--text-secondary);
 }
 .calc-summary-strip strong {
-  font-family: var(--font-inter), var(--font-sans);
+  font-family: var(--font-sans);
   font-size: 1.05rem;
   font-variant-numeric: tabular-nums;
 }
@@ -1843,7 +1925,7 @@ textarea {
   margin-top: 2px;
 }
 .calc-final-row strong {
-  font-family: var(--font-inter), var(--font-sans);
+  font-family: var(--font-sans);
   font-size: 1.45rem;
   font-weight: 800;
   color: var(--primary);
@@ -1914,7 +1996,7 @@ textarea {
   place-items: center;
   color: var(--primary);
   background: var(--blush);
-  font-family: var(--font-inter), sans-serif;
+  font-family: var(--font-sans);
   font-size: 1.1rem;
   font-weight: 700;
   border-radius: 50%;
@@ -2321,7 +2403,7 @@ textarea {
   gap: 8px;
   color: var(--text-secondary);
   font-size: var(--text-small);
-  font-family: var(--font-inter), var(--font-sans);
+  font-family: var(--font-sans);
 }
 .coming-soon-phone a:hover {
   color: var(--primary);
@@ -2352,10 +2434,18 @@ textarea {
 }
 @media (max-width: 1200px) {
   .site-container {
-    width: calc(100% - 64px);
+    width: calc(100% - 48px);
   }
   .nav-inner {
     gap: 16px;
+  }
+  .desktop-nav {
+    gap: 4px;
+    padding: 4px;
+  }
+  .nav-link {
+    padding: 8px 12px;
+    font-size: 0.875rem;
   }
   .login-link {
     display: none;
@@ -2388,6 +2478,8 @@ textarea {
   }
   .nav-inner {
     min-height: 76px;
+    display: flex;
+    justify-content: space-between;
   }
   .prgb-intro-header {
     flex-direction: column;
@@ -2938,5 +3030,53 @@ textarea {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* PR Travel catalog layout */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.travel-container {
+  width: 100%;
+  max-width: 1536px;
+  margin-inline: auto;
+  padding-inline: 16px;
+}
+.tour-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+.tour-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.tour-cover {
+  aspect-ratio: 1414 / 2000;
+  align-self: start;
+}
+.tour-card-content {
+  flex: 1;
+}
+@media (min-width: 640px) {
+  .travel-container {
+    padding-inline: 24px;
+  }
+  .tour-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .travel-container {
+    padding-inline: 32px;
+  }
+  .tour-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }

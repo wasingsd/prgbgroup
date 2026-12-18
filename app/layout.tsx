@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import { Inter, Noto_Sans_Thai } from "next/font/google";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import FloatingSocials from "@/components/FloatingSocials";
 import "./globals.css";
 
 const notoSansThai = Noto_Sans_Thai({
-  weight: ["400", "500", "600", "700", "800"],
+  weight: ["300", "400", "500", "600", "700", "800"],
   subsets: ["thai", "latin"],
   variable: "--font-noto-sans-thai",
   display: "swap",
 });
 const inter = Inter({
+  weight: ["300", "400", "500", "600", "700", "800"],
   subsets: ["latin"],
   variable: "--font-inter",
   display: "swap",
@@ -49,6 +51,7 @@ export default function RootLayout({
           {children}
         </main>
         <Footer />
+        <FloatingSocials />
       </body>
     </html>
   );

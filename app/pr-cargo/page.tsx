@@ -4,10 +4,16 @@ import {
   ArrowUpRight,
   Info,
   MessageCircle,
-  PackageCheck,
+  Package,
+  Plane,
   Ship,
+  Sparkles,
   Truck,
 } from "lucide-react";
+import CargoHeroBg from "@/app/assets/images/cargo-hero-bg.jpg";
+import CargoRatesBg from "@/app/assets/images/cargo-rates-bg.jpg";
+import CargoRateSea from "@/app/assets/images/cargo-rate-sea.jpg";
+import CargoRateRoad from "@/app/assets/images/cargo-rate-road.jpg";
 import IconTruck from "@/app/assets/images/icon-truck-custom.png";
 import IconTransport from "@/app/assets/images/icon-transport.png";
 import IconTax from "@/app/assets/images/icon-tax.png";
@@ -63,7 +69,7 @@ const services = [
 const shippingRates = [
   {
     mode: "sea",
-    title: "ขนส่งทางเรือ",
+    title: "ขนส่งทางเรือ (จีน–ไทย)",
     subtitle: "ประหยัดต้นทุน · 12–15 วัน",
     icon: Ship,
     rows: [
@@ -75,7 +81,7 @@ const shippingRates = [
   },
   {
     mode: "road",
-    title: "ขนส่งทางรถ",
+    title: "ขนส่งทางรถ (จีน–ไทย)",
     subtitle: "รวดเร็วทันใจ · 3–5 วัน",
     icon: Truck,
     rows: [
@@ -103,58 +109,183 @@ const steps = [
 
 export default function PrCargoPage() {
   return (
-    <>
-      <section className="cargo-hero">
-        <div className="site-container cargo-hero-grid">
-          <div>
-            <h1>
-              นำเข้าจีน–ไทย
+    <div className="bg-gradient-to-b from-white via-[#fafafa] to-white">
+      {/* Modern Hero Section with BG Image + Gradient + China & Korea Routes */}
+      <section className="relative overflow-hidden border-b border-red-100/80 py-10 lg:py-14">
+        <Image
+          src={CargoHeroBg}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-r from-white/95 via-white/88 to-white/65"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-red-500/10 blur-3xl"
+        />
+
+        <div className="site-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+          {/* Left: Main Routes & CTA */}
+          <div className="lg:col-span-6 space-y-5">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-red-50 border border-red-200/80 text-[#d81926] text-xs font-bold shadow-xs">
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>PR CARGO · นำเข้าสินค้าจีน–ไทย และ เกาหลี–ไทย</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold leading-tight text-gray-900">
+              นำเข้าสินค้า
+              <span className="text-[#d81926]"> จีน &amp; เกาหลี</span>
               <br />
-              <span className="text-brand">ครบ จบ ในที่เดียว</span>
+              ครบ จบ ในที่เดียว
             </h1>
-            <p>
-              บริการนำเข้า–ส่งออกแบบครบวงจร ขนส่งทางรถและทางเรือ
-              <br className="desktop-break" />
-              พร้อมเคลียร์ภาษีและเดินพิธีการศุลกากร
-              <br className="desktop-break" />
+
+            <p className="text-sm sm:text-base text-gray-600 leading-relaxed max-w-xl">
+              บริการนำเข้า–ส่งออกแบบครบวงจร พร้อมเคลียร์ภาษีและเดินพิธีการศุลกากร
               รวดเร็ว ปลอดภัย ตรวจสอบสถานะได้ 24 ชม.
             </p>
-            <div className="hero-actions">
+
+            {/* Primary Route Cards */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="rounded-2xl bg-white/90 backdrop-blur-md p-4 border border-red-100 shadow-sm space-y-2">
+                <div className="flex items-center gap-2 text-xs font-extrabold text-[#d81926] uppercase tracking-wide">
+                  <Truck className="w-4 h-4" />
+                  <span>ขนส่งจากจีนมาไทย</span>
+                </div>
+                <p className="text-sm font-bold text-gray-900">
+                  โดย ทางรถ และ ทางเรือ
+                </p>
+                <p className="text-xs text-gray-500">
+                  ทางรถ 3–5 วัน · ทางเรือ 12–15 วัน
+                </p>
+              </div>
+
+              <div className="rounded-2xl bg-white/90 backdrop-blur-md p-4 border border-red-100 shadow-sm space-y-2">
+                <div className="flex items-center gap-2 text-xs font-extrabold text-[#d81926] uppercase tracking-wide">
+                  <Plane className="w-4 h-4" />
+                  <span>ขนส่งจากเกาหลีมาไทย</span>
+                </div>
+                <p className="text-sm font-bold text-gray-900">
+                  โดย ทางเครื่องบิน และ ทางเรือ
+                </p>
+                <p className="text-xs text-gray-500">
+                  ทางแอร์ 4–6 วัน · ทางเรือ 20–25 วัน
+                </p>
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
               <a
                 href={LINE_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="button button-primary"
+                className="button button-primary shadow-md"
               >
-                ขอเรทราคาขนส่ง
+                ขอเรทราคา / ฝากสั่งซื้อ
                 <MessageCircle size={18} />
               </a>
-              <a href="#rates" className="button button-outline">
-                ดูอัตราค่าขนส่ง
+              <a
+                href="#rates"
+                className="button button-outline bg-white/90 backdrop-blur-sm"
+              >
+                ดูอัตราค่าขนส่ง &amp; คำนวณราคา
                 <ArrowRight size={18} />
               </a>
             </div>
-            <div className="cargo-route">
-              <span>กวางโจว</span>
-              <span aria-hidden="true">————————</span>
-              <Truck size={20} />
-              <span aria-hidden="true">————</span>
-              <span>กรุงเทพฯ</span>
-            </div>
           </div>
-          <div className="cargo-hero-art">
-            <Image
-              src={IconTruck}
-              alt="รถขนส่ง PR Cargo สำหรับบริการนำเข้าสินค้าจีน–ไทย"
-              width={490}
-              height={420}
-              priority
-              sizes="(max-width: 760px) 85vw, 40vw"
-            />
-            <span>
-              <PackageCheck size={19} />
-              ดูแลตั้งแต่ต้นทาง ถึงปลายทาง
-            </span>
+
+          {/* Right: Korea Import Service Glass Card */}
+          <div className="lg:col-span-6">
+            <div className="rounded-3xl bg-white/92 backdrop-blur-md border border-red-100 shadow-xl p-5 sm:p-7 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 pb-4">
+                <div>
+                  <span className="inline-block text-[11px] font-extrabold uppercase tracking-wider text-[#d81926] bg-red-50 px-2.5 py-0.5 rounded-full mb-1">
+                    Korea Import Service
+                  </span>
+                  <h2 className="text-lg sm:text-xl font-extrabold text-gray-900">
+                    บริการนำเข้าสินค้าจากเกาหลี | PR Cargo
+                  </h2>
+                </div>
+                <span className="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-extrabold">
+                  ฟรี! ค่าบริการกดสั่งซื้อ
+                </span>
+              </div>
+
+              <p className="text-xs sm:text-sm font-semibold text-gray-700 bg-gradient-to-r from-red-50/80 to-amber-50/50 rounded-xl px-4 py-2.5 border border-red-100/70">
+                ทางเรามีบริการกดสั่งซื้อสินค้าจากเว็บไซต์เกาหลีให้ลูกค้า
+                โดยไม่มีค่าบริการในการกดสั่งซื้อ
+              </p>
+
+              {/* Korea Shipping Rates */}
+              <div className="space-y-2.5">
+                <p className="text-xs sm:text-sm font-extrabold text-gray-900 flex items-center gap-2">
+                  <Package className="w-4 h-4 text-[#d81926]" />
+                  ค่าขนส่งจากเกาหลีมาไทย
+                </p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="flex items-center gap-3 rounded-2xl bg-gradient-to-br from-rose-50 to-white p-3.5 border border-red-100">
+                    <div className="w-10 h-10 rounded-xl bg-[#d81926] text-white flex items-center justify-center flex-shrink-0">
+                      <Plane className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-gray-500">ทางแอร์</p>
+                      <p className="text-base font-extrabold text-[#d81926]">
+                        450 บาท/กก.
+                      </p>
+                      <p className="text-[11px] text-gray-600">
+                        ใช้เวลาประมาณ 4–6 วัน
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center gap-3 rounded-2xl bg-gradient-to-br from-slate-50 to-white p-3.5 border border-gray-200">
+                    <div className="w-10 h-10 rounded-xl bg-gray-900 text-white flex items-center justify-center flex-shrink-0">
+                      <Ship className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-xs font-bold text-gray-500">ทางเรือ</p>
+                      <p className="text-base font-extrabold text-gray-900">
+                        200 บาท/กก.
+                      </p>
+                      <p className="text-[11px] text-gray-600">
+                        ใช้เวลาประมาณ 20–25 วัน
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* 4-Step Korea Ordering */}
+              <div className="space-y-2.5 pt-1">
+                <p className="text-xs sm:text-sm font-extrabold text-gray-900">
+                  ขั้นตอนการฝากสั่ง
+                </p>
+                <ol className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs text-gray-700">
+                  {[
+                    "ส่งลิงก์หรือรูปสินค้าที่ต้องการให้แอดมิน",
+                    "แอดมินคำนวณยอดสินค้าเป็นเงินบาทและแจ้งยอดชำระ (ไม่รวมค่าขนส่ง)",
+                    "ลูกค้าชำระค่าสินค้าและเลือกช่องทางขนส่ง",
+                    "เมื่อสินค้าถึงไทย แอดมินแจ้งค่าขนส่งและขอที่อยู่สำหรับจัดส่งภายในไทยค่ะ",
+                  ].map((stepText, idx) => (
+                    <li
+                      key={idx}
+                      className="flex items-start gap-2.5 rounded-xl bg-gray-50/90 p-2.5 border border-gray-100"
+                    >
+                      <span className="w-5 h-5 rounded-full bg-[#d81926] text-white text-[11px] font-extrabold flex items-center justify-center flex-shrink-0 mt-0.5">
+                        {idx + 1}
+                      </span>
+                      <span className="leading-snug font-medium">
+                        {stepText}
+                      </span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -189,57 +320,144 @@ export default function PrCargoPage() {
         </div>
       </section>
 
-      <section id="rates" className="section-pad section-soft">
-        <div className="site-container">
-          <div className="section-heading heading-split">
-            <div>
-              <h2>อัตราค่าขนส่งสินค้า</h2>
-              <p>ราคาโปร่งใส ชัดเจน เลือกได้ตามงบประมาณและความเร็วที่ต้องการ</p>
+      <section
+        id="rates"
+        className="relative overflow-hidden section-pad border-y border-gray-100"
+      >
+        <Image
+          src={CargoRatesBg}
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover object-center opacity-80"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#f8fafc]/75 via-transparent to-[#f8fafc]/85"
+        />
+        <div className="site-container relative z-10 space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-[#d81926] text-xs font-extrabold uppercase tracking-wider">
+                China → Thailand Rates
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900">
+                อัตราค่าขนส่งสินค้า{" "}
+                <span className="text-[#d81926]">(เฉพาะจีนมาไทย)</span>
+              </h2>
+              <p className="text-sm sm:text-base text-gray-600">
+                อัตราค่าขนส่งเฉพาะเส้นทางจีน–ไทย ราคาโปร่งใส ชัดเจน
+                เลือกได้ตามงบประมาณและความเร็วที่ต้องการ
+              </p>
             </div>
             <a
               href={LINE_URL}
-              className="text-link"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-red-200 text-[#d81926] text-xs sm:text-sm font-bold shadow-xs hover:bg-red-50 transition self-start sm:self-auto"
               target="_blank"
               rel="noopener noreferrer"
             >
               ขอใบเสนอราคาสำหรับสินค้าของคุณ
-              <ArrowUpRight size={18} />
+              <ArrowUpRight size={17} />
             </a>
           </div>
-          <div className="rates-grid">
+
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             {shippingRates.map(
               ({ mode, title, subtitle, icon: Icon, rows }) => (
-                <article className={`rate-card rate-${mode}`} key={mode}>
-                  <header>
-                    <Icon size={30} />
-                    <div>
-                      <h3>{title}</h3>
-                      <p>{subtitle}</p>
+                <article
+                  key={mode}
+                  className="rounded-3xl bg-white border border-gray-200/80 shadow-[0_12px_36px_rgba(15,23,42,0.06)] overflow-hidden transition hover:shadow-[0_16px_44px_rgba(15,23,42,0.09)]"
+                >
+                  <header className="relative overflow-hidden px-6 py-6 flex items-center justify-between gap-4 text-white">
+                    <Image
+                      src={mode === "sea" ? CargoRateSea : CargoRateRoad}
+                      alt=""
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      className="object-cover object-center"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className={`pointer-events-none absolute inset-0 ${
+                        mode === "sea"
+                          ? "bg-gradient-to-r from-[#0f172a]/92 via-[#0f172a]/70 to-transparent"
+                          : "bg-gradient-to-r from-[#b91c1c]/92 via-[#d81926]/65 to-transparent"
+                      }`}
+                    />
+                    <div className="relative z-10 flex items-center gap-3.5">
+                      <div className="w-12 h-12 rounded-2xl bg-white/15 backdrop-blur-sm border border-white/25 flex items-center justify-center flex-shrink-0">
+                        <Icon size={24} className="text-white" />
+                      </div>
+                      <div>
+                        <h3 className="text-lg sm:text-xl font-extrabold leading-tight">
+                          {title}
+                        </h3>
+                        <p className="text-xs sm:text-sm text-white/90 font-medium mt-0.5">
+                          {subtitle}
+                        </p>
+                      </div>
                     </div>
+                    <span className="relative z-10 hidden sm:inline-flex px-3 py-1 rounded-full bg-black/25 backdrop-blur-sm border border-white/25 text-[11px] font-bold tracking-wide">
+                      {mode === "sea" ? "SEA FREIGHT" : "LAND EXPRESS"}
+                    </span>
                   </header>
+
                   <div
-                    className="table-scroll"
+                    className="p-4 sm:p-5"
                     role="region"
                     aria-label={`ตารางอัตรา${title}`}
                     tabIndex={0}
                   >
-                    <table>
+                    <table className="w-full text-left border-collapse">
                       <caption className="sr-only">
                         อัตราค่าบริการ{title}
                       </caption>
                       <thead>
-                        <tr>
-                          <th scope="col">ประเภทสินค้า</th>
-                          <th scope="col">฿/ปริมาตร</th>
-                          <th scope="col">฿/กิโล</th>
+                        <tr className="border-b border-gray-100 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-gray-500">
+                          <th scope="col" className="py-2.5 px-3">
+                            ประเภทสินค้า
+                          </th>
+                          <th scope="col" className="py-2.5 px-3 text-right">
+                            ฿ / ปริมาตร (CBM)
+                          </th>
+                          <th scope="col" className="py-2.5 px-3 text-right">
+                            ฿ / กิโลกรัม
+                          </th>
                         </tr>
                       </thead>
-                      <tbody>
+                      <tbody className="divide-y divide-gray-100 text-sm">
                         {rows.map((row) => (
-                          <tr key={row.type}>
-                            <th scope="row">{row.type}</th>
-                            <td>{row.volume}</td>
-                            <td>{row.weight}</td>
+                          <tr
+                            key={row.type}
+                            className="hover:bg-red-50/40 transition-colors"
+                          >
+                            <th scope="row" className="py-3.5 px-3 font-bold">
+                              <span
+                                className={`inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold ${
+                                  row.type === "ทั่วไป"
+                                    ? "bg-slate-100 text-slate-700"
+                                    : row.type === "มอก."
+                                      ? "bg-amber-50 text-amber-800 border border-amber-200/70"
+                                      : row.type === "พิเศษ"
+                                        ? "bg-red-50 text-[#d81926] border border-red-200/70"
+                                        : "bg-sky-50 text-sky-800 border border-sky-200/70"
+                                }`}
+                              >
+                                {row.type}
+                              </span>
+                            </th>
+                            <td className="py-3.5 px-3 text-right font-extrabold text-gray-900 tabular-nums">
+                              {row.volume}{" "}
+                              <span className="text-xs font-semibold text-gray-400">
+                                ฿
+                              </span>
+                            </td>
+                            <td className="py-3.5 px-3 text-right font-extrabold text-[#d81926] tabular-nums">
+                              {row.weight}{" "}
+                              <span className="text-xs font-semibold text-gray-400">
+                                ฿
+                              </span>
+                            </td>
                           </tr>
                         ))}
                       </tbody>
@@ -249,16 +467,22 @@ export default function PrCargoPage() {
               ),
             )}
           </div>
-          <div className="rate-note">
-            <Info size={20} />
-            <p>
-              <strong>หมายเหตุ:</strong>{" "}
-              ราคาอาจเปลี่ยนแปลงตามสภาวะตลาดและน้ำหนักจริงของสินค้า
-              <br />
+
+          <div className="flex items-start sm:items-center gap-3 rounded-2xl bg-white/90 border border-red-100 px-5 py-3.5 shadow-xs text-xs sm:text-sm text-gray-600">
+            <Info size={19} className="text-[#d81926] flex-shrink-0 mt-0.5 sm:mt-0" />
+            <p className="leading-relaxed">
+              <strong className="text-gray-900">หมายเหตุ:</strong>{" "}
+              ราคาอาจเปลี่ยนแปลงตามสภาวะตลาดและน้ำหนักจริงของสินค้า ·
               สอบถามข้อมูลเพิ่มเติมและขอใบเสนอราคาได้ที่{" "}
-              <a href={`tel:${PHONE}`}>{PHONE}</a>
+              <a
+                href={`tel:${PHONE}`}
+                className="font-extrabold text-[#d81926] hover:underline"
+              >
+                {PHONE}
+              </a>
             </p>
           </div>
+
           <ShippingCalculator />
         </div>
       </section>
@@ -348,6 +572,6 @@ export default function PrCargoPage() {
           </a>
         </div>
       </section>
-    </>
+    </div>
   );
 }

@@ -1,0 +1,3 @@
+"use client";
+import { MapPin, ArrowRight } from "lucide-react";
+export const DestinationGrid = ({ countries = [], onSelectCountry }: {countries?: string[]; onSelectCountry: (country: string) => void}) => countries.length === 0 ? null : <section className="my-14"><h2 className="text-2xl font-extrabold text-brand-navy mb-5">สำรวจจุดหมายปลายทาง</h2><div className="flex flex-wrap gap-3">{countries.map(country => <button key={country} onClick={() => onSelectCountry(country)} className="flex items-center gap-2 px-5 py-3 rounded-xl border border-brand-border text-brand-teal hover:bg-brand-mint"><MapPin className="w-4 h-4" />{country}<ArrowRight className="w-4 h-4" /></button>)}</div></section>;

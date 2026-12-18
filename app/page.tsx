@@ -4,53 +4,35 @@ import TikTokPost from "@/components/TikTokPost";
 import {
   ArrowRight,
   ArrowUpRight,
-  Award,
   Building2,
-  Check,
-  Globe,
   GraduationCap,
-  Languages,
-  MapPin,
   MessageCircle,
-  Monitor,
-  PackageCheck,
   Phone,
   Plane,
   ShieldCheck,
-  Ship,
-  Sparkles,
-  Ticket,
-  TrendingUp,
   Truck,
   type LucideIcon,
 } from "lucide-react";
 import Mascot from "@/app/assets/images/mascot-telescope-box.png";
-import MascotLaptop from "@/app/assets/images/mascot-laptop.png";
-import MascotEducationHero from "@/app/assets/images/mascot-education-hero.png";
-import MascotPerfume from "@/app/assets/images/mascot-business.png";
 import LogoCargo from "@/app/assets/images/logo-cargo-new.png";
 import LogoTravel from "@/app/assets/images/logo-travel-new.png";
 import LogoEducation from "@/app/assets/images/logo-education.png";
-import IconTransport from "@/app/assets/images/icon-transport.png";
-import IconTax from "@/app/assets/images/icon-tax.png";
-import IconWarehouse from "@/app/assets/images/icon-warehouse.png";
-import TravelScene from "@/app/assets/images/home-banner-main.jpg";
-import EducationPosterGallery from "@/components/EducationPosterGallery";
-import { PR_EDU_BRAND } from "@/app/data/education";
-import { LINE_URL, PHONE, TIKTOK_URL, TRAVEL_URL } from "@/app/utils/site";
+import { LINE_URL, PHONE, TIKTOK_URL } from "@/app/utils/site";
 
 type BusinessUnit = {
   id: string;
   name: string;
   badge: string;
   summary: string;
+  highlights: string[];
   href: string;
-  external: boolean;
   cta: string;
   logo?: StaticImageData;
   mascot?: StaticImageData;
   icon: LucideIcon;
-  tone: "cargo" | "travel" | "education" | "perfume";
+  accentColor: string;
+  softBg: string;
+  borderColor: string;
 };
 
 const businessUnits: BusinessUnit[] = [
@@ -58,125 +40,49 @@ const businessUnits: BusinessUnit[] = [
     id: "pr-cargo",
     name: "PR Cargo",
     badge: "ขนส่ง & นำเข้า",
-    summary: "นำเข้าสินค้าจีน–ไทย ทางรถและทางเรือ พร้อมเคลียร์ภาษีครบวงจร",
+    summary:
+      "นำเข้าสินค้าจีน–ไทย (ทางรถ/ทางเรือ) และเกาหลี–ไทย (ทางแอร์/ทางเรือ) พร้อมเคลียร์ภาษีครบวงจร",
+    highlights: ["จีน–ไทย ทางรถ 3–5 วัน / เรือ 12–15 วัน", "เกาหลี–ไทย ฟรีค่ากดสั่งซื้อ"],
     href: "/pr-cargo",
-    external: false,
-    cta: "ดูบริการ",
+    cta: "เข้าสู่บริการ PR Cargo",
     logo: LogoCargo,
     icon: Truck,
-    tone: "cargo",
+    accentColor: "#d81926",
+    softBg: "#fff2f2",
+    borderColor: "border-red-100",
   },
   {
     id: "pr-travel",
     name: "PR Travel",
     badge: "ท่องเที่ยว & ดูงาน",
-    summary: "ทัวร์ดูงานแฟร์ จีน–ไทย ล่ามเจรจาธุรกิจ และจัดกรุ๊ปส่วนตัว",
-    href: TRAVEL_URL,
-    external: true,
-    cta: "ไปเว็บไซต์",
+    summary:
+      "แพ็คเกจทัวร์คุณภาพ ทัวร์ดูงานแฟร์ จีน–ไทย ล่ามเจรจาธุรกิจ และออกแบบทริปส่วนตัว",
+    highlights: ["ทัวร์กลุ่ม & Private Group", "ทริปดูงาน & ศึกษาดูงาน"],
+    href: "/pr-travel",
+    cta: "เข้าสู่บริการ PR Travel",
     logo: LogoTravel,
     icon: Plane,
-    tone: "travel",
+    accentColor: "#087f80",
+    softBg: "#ddf3ef",
+    borderColor: "border-teal-100",
   },
   {
     id: "pr-education",
     name: "PR Education",
     badge: "เรียนต่อจีน",
-    summary: "เปิดประตูการศึกษา สู่อนาคตไร้พรมแดน · แนะแนวเรียนต่อจีนและ Summer Camp",
+    summary:
+      "แนะแนวเรียนต่อประเทศจีนทุกระดับชั้น คอร์สภาษาจีน ยื่นทุนรัฐบาลจีน (CSC) และ Summer Camp",
+    highlights: ["ดูแลสมัครเรียน ทุน และวีซ่าครบวงจร", "ทีมประสานงานดูแลในไทยและจีน"],
     href: "/pr-education",
-    external: false,
-    cta: "ดูรายละเอียด",
+    cta: "เข้าสู่บริการ PR Education",
     logo: LogoEducation,
     icon: GraduationCap,
-    tone: "education",
-  },
-  {
-    id: "pr-perfume",
-    name: "PR Perfume",
-    badge: "Coming Soon",
-    summary: "ธุรกิจน้ำหอมภายใต้ PR Global Group เตรียมเปิดตัวเร็ว ๆ นี้",
-    href: "/pr-perfume",
-    external: false,
-    cta: "เร็ว ๆ นี้",
-    mascot: MascotPerfume,
-    icon: Sparkles,
-    tone: "perfume",
+    accentColor: "#6a1b9a",
+    softBg: "#f5e6fa",
+    borderColor: "border-purple-100",
   },
 ];
 
-const cargoServices = [
-  {
-    image: IconTransport,
-    title: "ขนส่งด่วน ทางรถ / เรือ",
-    text: "ทางรถ 3–5 วัน · ทางเรือ 12–15 วัน ปิดตู้ทุกวัน",
-  },
-  {
-    image: IconTax,
-    title: "เคลียร์ภาษี แบบเหมา",
-    text: "เหมาจ่าย กิโล / คิว จบในราคาเดียว ไม่บานปลาย",
-  },
-  {
-    image: IconWarehouse,
-    title: "โกดังพักสินค้า 2 ประเทศ",
-    text: "จุดรับสินค้าขนาดใหญ่ที่กวางโจวและกรุงเทพฯ",
-  },
-];
-const advantages = [
-  {
-    icon: Monitor,
-    title: "ติดตามสถานะ Real-time 24 ชม.",
-    text: "เช็กสถานะสินค้าได้ทุกขั้นตอนผ่านระบบออนไลน์",
-  },
-  {
-    icon: TrendingUp,
-    title: "เรทราคาคุ้มค่า สำหรับ SME",
-    text: "ช่วยลดต้นทุนและเพิ่มกำไรให้ธุรกิจคุณ",
-  },
-  {
-    icon: ShieldCheck,
-    title: "รับประกันสินค้า ปลอดภัย 100%",
-    text: "ดูแลสินค้าทุกชิ้นอย่างใส่ใจเหมือนของเราเอง",
-  },
-];
-const travelServices = [
-  {
-    icon: Ticket,
-    title: "ทัวร์ดูงานแสดงสินค้า",
-    text: "พาทัวร์งานแฟร์ระดับโลก พร้อมคำแนะนำตลอดทริป",
-  },
-  {
-    icon: Languages,
-    title: "ล่ามเจรจาธุรกิจ",
-    text: "ล่ามมืออาชีพช่วยเจรจาการค้าให้คุณได้เปรียบ",
-  },
-  {
-    icon: Plane,
-    title: "จองตั๋วและที่พัก",
-    text: "จัดการตั๋วเครื่องบินและโรงแรมครบจบในที่เดียว",
-  },
-  {
-    icon: Globe,
-    title: "จัดทริป Private Group",
-    text: "ออกแบบโปรแกรมท่องเที่ยวส่วนตัวตามใจคุณ",
-  },
-];
-const educationHighlights = [
-  {
-    icon: GraduationCap,
-    title: "เรียนต่อปริญญาตรี–โท–เอก",
-    text: "แนะแนวเลือกมหาวิทยาลัยชั้นนำในจีนที่ตรงกับเป้าหมายของคุณ",
-  },
-  {
-    icon: Languages,
-    title: "คอร์สภาษาจีน & Summer Camp",
-    text: "หลักสูตรภาษาจีนระยะสั้น–ยาว และค่ายแลกเปลี่ยนวัฒนธรรมในจีน",
-  },
-  {
-    icon: Award,
-    title: "ยื่นขอทุนการศึกษา & วีซ่า",
-    text: "ดูแลเอกสารสมัครเรียน ยื่นทุน และวีซ่านักเรียนครบจบในที่เดียว",
-  },
-];
 const videos = [
   { id: "7545742823274892551", type: "video" },
   { id: "7448006782632381714", type: "photo" },
@@ -185,455 +91,220 @@ const videos = [
 
 export default function Home() {
   return (
-    <>
-      <section className="home-hero">
-        <div className="site-container hero-grid">
-          <div className="hero-copy">
-            <div className="hero-badge">
-              <Building2 size={16} />
+    <div className="bg-gradient-to-b from-white via-[#fafafa] to-white">
+      {/* 1. MODERN CORPORATE HERO */}
+      <section className="relative overflow-hidden border-b border-gray-100 bg-gradient-to-br from-[#fff5f5] via-white to-[#f8fafc] py-12 lg:py-16">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 -left-24 w-96 h-96 rounded-full bg-red-500/10 blur-3xl"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -bottom-24 right-0 w-96 h-96 rounded-full bg-amber-400/10 blur-3xl"
+        />
+
+        <div className="site-container relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <div className="lg:col-span-7 space-y-6">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-red-100 text-[#d81926] text-xs font-extrabold tracking-wide shadow-xs">
+              <Building2 size={15} />
               <span>PR GLOBAL GROUP (PRGB)</span>
             </div>
-            <h1>
+
+            <h1 className="text-3xl sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.16] text-gray-900">
               เชื่อมต่อโลกธุรกิจ
               <br />
-              <span>และการเดินทาง</span>
+              <span className="text-[#d81926]">การเดินทาง และการศึกษา</span>
               <br />
-              ของคุณ
+              ครบ จบ ในเครือเดียว
             </h1>
-            <p>
-              กลุ่มบริษัท <strong>PRGB</strong> ดูแลครบจบทั้งนำเข้าสินค้าจีน–ไทย
-              <br className="desktop-break" />
-              ท่องเที่ยวดูงาน แนะแนวเรียนต่อจีน และธุรกิจน้ำหอม
+
+            <p className="text-base sm:text-lg text-gray-600 leading-relaxed max-w-2xl">
+              กลุ่มบริษัท <strong>PR Global Group</strong>{" "}
+              ผู้เชี่ยวชาญด้านบริการนำเข้าสินค้าจีน–เกาหลี ทัวร์ดูงานและท่องเที่ยว
+              แนะแนวศึกษาต่อประเทศจีน และธุรกิจในเครือครบวงจร
+              พร้อมทีมงานมืออาชีพดูแลเคียงข้างคุณทุกก้าว
             </p>
-            <div className="hero-actions">
-              <a href="#prgb-businesses" className="button button-primary">
-                4 ธุรกิจในเครือ PRGB
+
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#prgb-businesses"
+                className="button button-primary shadow-md"
+              >
+                สำรวจธุรกิจในเครือ
                 <ArrowRight size={18} />
               </a>
-              <Link href="/pr-cargo" className="button button-outline">
-                บริการ PR Cargo
-                <ArrowRight size={18} />
-              </Link>
+              <a
+                href={LINE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="button button-outline bg-white"
+              >
+                ปรึกษาทีมงานผ่าน LINE
+                <MessageCircle size={18} />
+              </a>
             </div>
-            <div className="hero-reassurance">
-              <ShieldCheck size={18} />
-              <span>โปร่งใส ใส่ใจ พร้อมให้คำปรึกษา</span>
-              <a href={LINE_URL} target="_blank" rel="noopener noreferrer">
-                คุยกับทีมงาน
-                <ArrowUpRight size={14} />
-              </a>
+
+            <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs sm:text-sm font-semibold text-gray-600">
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-[#d81926]" />
+                ขนส่งนำเข้า จีน–เกาหลี–ไทย
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-[#087f80]" />
+                ทัวร์และดูงานต่างประเทศ
+              </span>
+              <span className="inline-flex items-center gap-1.5">
+                <ShieldCheck className="w-4 h-4 text-[#6a1b9a]" />
+                แนะแนวศึกษาต่อจีนครบวงจร
+              </span>
             </div>
           </div>
-          <div className="hero-visual">
-            <div className="hero-destination">
-              <span>
-                <MapPin size={17} />
-                CHINA
-              </span>
-              <span className="route-line" aria-hidden="true">
-                <Truck size={22} />
-              </span>
-              <span>
-                THAILAND
-                <MapPin size={17} />
-              </span>
-            </div>
-            <div className="hero-art">
+
+          <div className="lg:col-span-5 flex flex-col items-center">
+            <div className="relative w-72 h-72 sm:w-96 sm:h-96 rounded-3xl bg-gradient-to-br from-white via-red-50/40 to-amber-50/40 border border-red-100/70 shadow-[0_20px_50px_rgba(15,23,42,0.07)] flex items-center justify-center p-6">
               <Image
                 src={Mascot}
-                alt="มาสคอตอัลปากา PR Cargo หมวกแดง มองหาโอกาสใหม่จากกล่องพัสดุ"
-                width={520}
-                height={520}
-                priority
-                sizes="(max-width: 760px) 90vw, 42vw"
-              />
-            </div>
-            <div className="hero-art-caption">
-              <span>
-                <PackageCheck size={21} />
-                จากต้นทาง ถึงมือคุณ
-              </span>
-              <span>PR GLOBAL GROUP</span>
-            </div>
-          </div>
-        </div>
-        <div className="site-container">
-          <div className="service-ribbon">
-            <span>
-              <Truck />
-              ขนส่งทางรถ<span>3–5 วัน</span>
-            </span>
-            <span>
-              <Ship />
-              ขนส่งทางเรือ<span>12–15 วัน</span>
-            </span>
-            <span>
-              <GraduationCap />
-              แนะแนวเรียนต่อจีน
-            </span>
-            <span>
-              <Sparkles />
-              PR Perfume<span>Coming Soon</span>
-            </span>
-          </div>
-        </div>
-      </section>
-
-      <section id="prgb-businesses" className="section-pad section-soft">
-        <div className="site-container">
-          <div className="prgb-intro-header">
-            <div>
-              <span className="eyebrow-tag">WHO WE ARE</span>
-              <h2>
-                <span className="text-brand">PRGB</span> ทำอะไรบ้าง?
-              </h2>
-            </div>
-            <p>
-              เราเชื่อมโยงโอกาสไทย–จีนอย่างครบวงจร ผ่าน{" "}
-              <strong>4 ธุรกิจหลักในเครือ</strong>
-            </p>
-          </div>
-
-          <div className="business-unit-grid">
-            {businessUnits.map(
-              ({
-                id,
-                name,
-                summary,
-                href,
-                external,
-                cta,
-                logo,
-                mascot,
-                icon: Icon,
-                tone,
-              }) => {
-                const cardContent = (
-                  <>
-                    <div className="business-unit-visual">
-                      {logo ? (
-                        <Image
-                          src={logo}
-                          alt={`โลโก้ ${name}`}
-                          width={220}
-                          height={220}
-                          sizes="(max-width: 760px) 130px, 220px"
-                          className="business-unit-logo"
-                        />
-                      ) : mascot ? (
-                        <Image
-                          src={mascot}
-                          alt={`มาสคอต ${name}`}
-                          width={220}
-                          height={220}
-                          sizes="(max-width: 760px) 130px, 220px"
-                          className="business-unit-mascot"
-                        />
-                      ) : (
-                        <Icon size={48} />
-                      )}
-                    </div>
-                    <h3>{name}</h3>
-                    <p className="business-unit-desc">{summary}</p>
-                    <div className="business-unit-footer">
-                      <span className="business-unit-cta">
-                        {cta}
-                        {external ? (
-                          <ArrowUpRight size={17} />
-                        ) : (
-                          <ArrowRight size={17} />
-                        )}
-                      </span>
-                    </div>
-                  </>
-                );
-
-                return external ? (
-                  <a
-                    key={id}
-                    href={href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={`business-unit-card tone-${tone}`}
-                    aria-label={name}
-                  >
-                    {cardContent}
-                  </a>
-                ) : (
-                  <Link
-                    key={id}
-                    href={href}
-                    className={`business-unit-card tone-${tone}`}
-                    aria-label={name}
-                  >
-                    {cardContent}
-                  </Link>
-                );
-              },
-            )}
-          </div>
-        </div>
-      </section>
-
-      <section id="education" className="section-pad education-home-section">
-        <div className="site-container">
-          <div className="confidence-grid">
-            <div className="confidence-art edu-mascot-frame">
-              <Image
-                src={MascotEducationHero}
-                alt="มาสคอตอัลปากาชุดครุยสีม่วง–ทอง PR Education ถือหนังสือ PR EDU"
-                width={380}
-                height={380}
-                sizes="(max-width: 760px) 80vw, 34vw"
-              />
-              <div className="confidence-caption edu-caption">
-                {PR_EDU_BRAND.taglineTh}
-              </div>
-            </div>
-            <div className="confidence-copy">
-              <span className="eyebrow-tag text-edu">
-                PR EDUCATION GROUP · {PR_EDU_BRAND.taglineEn}
-              </span>
-              <h2>
-                เปิดประตูการศึกษา
-                <br />
-                กับ <span className="text-edu">PR Education</span>
-              </h2>
-              <p className="section-intro">
-                {PR_EDU_BRAND.nameTh} — แนะแนวเรียนต่อจีนและค่ายภาษาครบวงจร
-              </p>
-              <div className="advantage-list edu-advantage-list">
-                {educationHighlights.map(({ icon: Icon, title, text }) => (
-                  <div key={title}>
-                    <Icon size={24} />
-                    <div>
-                      <h3>{title}</h3>
-                      <p>{text}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-              <Link href="/pr-education" className="text-link edu-text-link">
-                ดูหลักสูตรและโปรโมชัน PR Education ทั้งหมด
-                <ArrowRight size={18} />
-              </Link>
-            </div>
-          </div>
-
-          <div className="home-edu-posters">
-            <div className="section-heading heading-split home-edu-posters-head">
-              <div>
-                <h3>
-                  โปรแกรม <span className="text-edu">Summer Camp 2027</span>{" "}
-                  ที่เปิดรับสมัคร
-                </h3>
-                <p>คลิกที่โปสเตอร์เพื่อขยายดูรายละเอียดเต็ม</p>
-              </div>
-              <Link
-                href="/pr-education#education-programs"
-                className="text-link edu-text-link"
-              >
-                ดูรายละเอียดทุกโปรแกรม
-                <ArrowRight size={18} />
-              </Link>
-            </div>
-            <EducationPosterGallery compact />
-          </div>
-        </div>
-      </section>
-
-      <section id="services" className="section-pad">
-        <div className="site-container">
-          <div className="section-heading heading-split">
-            <div>
-              <h2>
-                ทุกเรื่องนำเข้า
-                <br />
-                <span className="text-brand">ให้ PR Cargo ดูแล</span>
-              </h2>
-              <p>
-                บริการขนส่งนำเข้าสินค้าจีน–ไทย ครบวงจร
-                <br />
-                สำหรับพ่อค้าแม่ค้าออนไลน์และธุรกิจทุกขนาด
-              </p>
-            </div>
-            <Link href="/pr-cargo" className="text-link">
-              ดูบริการและอัตราค่าขนส่ง
-              <ArrowRight size={18} />
-            </Link>
-          </div>
-          <div className="cargo-services">
-            {cargoServices.map(({ image, title, text }) => (
-              <article key={title} className="cargo-service">
-                <div className="service-art">
-                  <Image
-                    src={image}
-                    alt=""
-                    width={190}
-                    height={160}
-                    sizes="190px"
-                  />
-                </div>
-                <h3>{title}</h3>
-                <p>{text}</p>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section id="about" className="section-pad section-soft">
-        <div className="site-container confidence-grid">
-          <div className="confidence-art">
-            <Image
-              src={MascotLaptop}
-              alt="มาสคอต PR Cargo พร้อมดูแลและติดตามสินค้าของคุณ"
-              width={430}
-              height={430}
-              sizes="(max-width: 760px) 80vw, 34vw"
-            />
-            <div className="confidence-caption">
-              ดูแลใส่ใจ ทุกขั้นตอนการนำเข้า
-            </div>
-          </div>
-          <div className="confidence-copy">
-            <h2>
-              มากกว่าการขนส่ง
-              <br />
-              คือความใส่ใจในธุรกิจคุณ
-            </h2>
-            <p className="section-intro">ทำไมต้องนำเข้ากับ PR Cargo?</p>
-            <div className="advantage-list">
-              {advantages.map(({ icon: Icon, title, text }) => (
-                <div key={title}>
-                  <Icon size={24} />
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <Link href="/pr-cargo/#rates" className="text-link">
-              ดูอัตราค่าบริการ
-              <ArrowRight size={18} />
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section id="travel" className="section-pad travel-section">
-        <div className="site-container">
-          <div className="travel-intro">
-            <div>
-              <h2>
-                เปิดโลกธุรกิจ
-                <br />
-                และการเดินทางกับ <span className="text-brand">PR Travel</span>
-              </h2>
-              <p>
-                บริการท่องเที่ยวและดูงาน โดยทีมงานมืออาชีพ
-                <br />
-                ที่เข้าใจทุกความต้องการของคุณ
-              </p>
-            </div>
-            <a
-              href={TRAVEL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="button button-outline"
-            >
-              ดูโปรแกรมทัวร์ทั้งหมด
-              <ArrowUpRight size={18} />
-            </a>
-          </div>
-          <div className="travel-layout">
-            <div className="travel-picture">
-              <Image
-                src={TravelScene}
-                alt="เส้นทางขนส่งจีน–ไทยและประสบการณ์ท่องเที่ยวประเทศจีน"
+                alt="มาสคอต PR Global Group"
                 fill
-                sizes="(max-width: 760px) 90vw, 45vw"
+                priority
+                sizes="(max-width: 1024px) 288px, 384px"
+                className="object-contain p-4"
               />
-              <div className="travel-picture-caption">
-                <MapPin size={20} />
-                <span>
-                  China & Beyond
-                  <small>
-                    เชี่ยวชาญเส้นทางจีน เข้าถึงแหล่งค้าส่ง
-                    <br />
-                    และสถานที่ท่องเที่ยว Unseen
-                  </small>
-                </span>
-              </div>
             </div>
-            <div className="travel-service-list">
-              {travelServices.map(({ icon: Icon, title, text }) => (
-                <div key={title}>
-                  <Icon size={23} />
-                  <div>
-                    <h3>{title}</h3>
-                    <p>{text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          <div className="travel-promise">
-            <div>
-              <h3>เพื่อนคู่คิดในการเดินทางและธุรกิจ</h3>
-              <p>
-                ทีมงานมีความเชี่ยวชาญในพื้นที่จริง พร้อมดูแลคุณตลอดการเดินทาง
-              </p>
-            </div>
-            <ul>
-              {[
-                "ประสบการณ์จริง · เชี่ยวชาญเส้นทางจีน",
-                "บริการ VIP · ดูแลตลอดทริป",
-                "Business Matching · ต่อยอดธุรกิจ",
-                "Custom Program · ออกแบบได้ตามใจ",
-              ].map((text) => (
-                <li key={text}>
-                  <Check size={16} />
-                  {text}
-                </li>
-              ))}
-            </ul>
-          </div>
-          <div className="travel-close">
-            <p>มีไอเดียทริปในใจ แต่ยังไม่รู้จะเริ่มอย่างไร?</p>
-            <a
-              className="text-link"
-              href={TRAVEL_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              ให้ทีมงาน PRGB ช่วยออกแบบทริปให้คุณ
-              <ArrowUpRight size={18} />
-            </a>
           </div>
         </div>
       </section>
 
-      <section id="updates" className="section-pad section-soft">
-        <div className="site-container">
-          <div className="section-heading heading-split">
-            <div>
-              <h2>
-                อัปเดตบรรยากาศจริง
-                <br />
-                <span className="text-brand">ผ่าน TikTok ของเรา</span>
+      {/* 2. BUSINESS UNITS OVERVIEW */}
+      <section id="prgb-businesses" className="section-pad">
+        <div className="site-container space-y-10">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+            <div className="space-y-2">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-[#d81926] text-xs font-extrabold uppercase tracking-wider">
+                Our Business Group
+              </span>
+              <h2 className="text-2xl sm:text-4xl font-extrabold text-gray-900">
+                PR Global Group <span className="text-[#d81926]">ทำอะไรบ้าง</span>
               </h2>
-              <p>ชมผลงาน การขนส่งจริง และประสบการณ์จากลูกค้า</p>
+              <p className="text-sm sm:text-base text-gray-600 max-w-2xl">
+                ภาพรวม 3 กลุ่มธุรกิจในเครือ
+                ที่ออกแบบมาเพื่อเชื่อมต่อโอกาสทางธุรกิจ การเดินทาง และการศึกษาของคุณ
+              </p>
+            </div>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 text-sm font-bold text-[#d81926] hover:underline self-start lg:self-auto"
+            >
+              ติดต่อสอบถามข้อมูลทุกกลุ่มธุรกิจ
+              <ArrowRight size={17} />
+            </Link>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
+            {businessUnits.map((unit) => {
+              const Icon = unit.icon;
+              return (
+                <article
+                  key={unit.id}
+                  className={`group rounded-3xl bg-white border ${unit.borderColor} p-6 sm:p-7 shadow-[0_8px_30px_rgba(15,23,42,0.05)] hover:shadow-[0_18px_45px_rgba(15,23,42,0.1)] transition-all duration-300 flex flex-col justify-between gap-6`}
+                >
+                  <div className="space-y-4">
+                    <div className="flex items-center justify-between gap-4">
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <div
+                          className="relative w-16 h-16 rounded-2xl border flex-shrink-0 overflow-hidden"
+                          style={{
+                            backgroundColor: unit.softBg,
+                            borderColor: "rgba(15, 23, 42, 0.06)",
+                          }}
+                        >
+                          {unit.logo && (
+                            <Image
+                              src={unit.logo}
+                              alt={unit.name}
+                              fill
+                              sizes="64px"
+                              className="object-contain p-1.5"
+                            />
+                          )}
+                        </div>
+                        <div className="min-w-0 space-y-1">
+                          <span
+                            className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-extrabold whitespace-nowrap"
+                            style={{
+                              backgroundColor: unit.softBg,
+                              color: unit.accentColor,
+                            }}
+                          >
+                            <Icon size={12} />
+                            {unit.badge}
+                          </span>
+                          <h3 className="text-xl font-extrabold text-gray-900 leading-tight">
+                            {unit.name}
+                          </h3>
+                        </div>
+                      </div>
+                    </div>
+
+                    <p className="text-sm text-gray-600 leading-relaxed">
+                      {unit.summary}
+                    </p>
+
+                    <ul className="space-y-2 pt-3 border-t border-gray-100 text-xs sm:text-sm font-semibold text-gray-700">
+                      {unit.highlights.map((item) => (
+                        <li key={item} className="flex items-start gap-2.5">
+                          <span
+                            className="w-2 h-2 rounded-full mt-1.5 flex-shrink-0"
+                            style={{ backgroundColor: unit.accentColor }}
+                          />
+                          <span>{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  <Link
+                    href={unit.href}
+                    className="w-full py-3 px-4 rounded-full text-xs sm:text-sm font-bold text-white flex items-center justify-center gap-2 transition-opacity hover:opacity-90"
+                    style={{ backgroundColor: unit.accentColor }}
+                  >
+                    {unit.cta}
+                    <ArrowRight size={16} />
+                  </Link>
+                </article>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. TIKTOK UPDATES */}
+      <section
+        id="updates"
+        className="section-pad bg-gradient-to-b from-[#f8fafc] via-[#fff5f5]/40 to-[#f8fafc] border-y border-gray-100"
+      >
+        <div className="site-container space-y-8">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+            <div className="space-y-1.5">
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-red-50 border border-red-100 text-[#d81926] text-xs font-extrabold uppercase tracking-wider">
+                TikTok Updates
+              </span>
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-gray-900">
+                อัปเดตบรรยากาศจริง{" "}
+                <span className="text-[#d81926]">ผ่าน TikTok ของเรา</span>
+              </h2>
+              <p className="text-sm sm:text-base text-gray-600">
+                ชมผลงาน การขนส่งจริง ทริปเดินทาง และกิจกรรมจากลูกค้า PR Global Group
+              </p>
             </div>
             <a
               href={TIKTOK_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-link"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-red-200 text-[#d81926] text-xs sm:text-sm font-bold shadow-xs hover:bg-red-50 transition self-start sm:self-auto"
             >
               ดูวิดีโอทั้งหมด
-              <ArrowUpRight size={18} />
+              <ArrowUpRight size={17} />
             </a>
           </div>
           <div className="social-grid">
@@ -644,12 +315,13 @@ export default function Home() {
         </div>
       </section>
 
+      {/* 4. CONTACT CTA BANNER */}
       <section className="contact-banner">
         <div className="site-container contact-banner-inner">
           <div>
-            <h2>พร้อมยกระดับธุรกิจของคุณหรือยัง?</h2>
+            <h2>พร้อมยกระดับธุรกิจและการเดินทางของคุณหรือยัง?</h2>
             <p>
-              ปรึกษาเราเรื่องการนำเข้าและการเดินทาง ให้ทุกก้าวของคุณง่ายขึ้น
+              ปรึกษาเราได้ทุกกลุ่มธุรกิจ ทั้งนำเข้าสินค้า ท่องเที่ยว และศึกษาต่อจีน
             </p>
           </div>
           <div className="banner-actions">
@@ -669,6 +341,6 @@ export default function Home() {
           />
         </div>
       </section>
-    </>
+    </div>
   );
 }

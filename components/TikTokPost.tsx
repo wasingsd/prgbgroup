@@ -91,17 +91,11 @@ export default function TikTokPost({ id, type }: Props) {
           <iframe
             key={attempt}
             ref={frame}
-            src={`https://www.tiktok.com/player/v1/${id}?controls=1&description=1&music_info=0&autoplay=0&rel=0`}
+            src={`https://www.tiktok.com/embed/v2/${id}?lang=th-TH`}
             title={`${title} · ${id}`}
             allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
             allowFullScreen
-            onLoad={() =>
-              setStatus((current) =>
-                current === "ready" || current === "unavailable"
-                  ? current
-                  : "interactive",
-              )
-            }
+            onLoad={() => setStatus("ready")}
             onError={() => setStatus("unavailable")}
           />
         ) : (
