@@ -154,17 +154,19 @@ export default function PrEducationPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             {/* Left Copy */}
             <div className="lg:col-span-7 space-y-5">
-              <div className="inline-flex items-center gap-3 bg-white/85 backdrop-blur-sm px-4 py-2 rounded-2xl border border-purple-200 shadow-sm">
-                <Image
-                  src={LogoEducationFull}
-                  alt={PR_EDU_BRAND.nameEn}
-                  width={150}
-                  height={48}
-                  priority
-                  className="h-9 w-auto object-contain"
-                />
-                <span className="h-6 w-px bg-purple-200" />
-                <span className="text-xs font-semibold text-purple-800">
+              <div className="flex flex-wrap sm:inline-flex items-center gap-2.5 sm:gap-3 max-w-full bg-white/85 backdrop-blur-sm px-3.5 py-2.5 rounded-2xl border border-purple-200 shadow-sm">
+                <div className="relative w-32 h-9 sm:w-36 sm:h-10 flex-shrink-0">
+                  <Image
+                    src={LogoEducationFull}
+                    alt={PR_EDU_BRAND.nameEn}
+                    fill
+                    priority
+                    sizes="144px"
+                    className="object-contain"
+                  />
+                </div>
+                <span className="hidden sm:inline-block h-6 w-px bg-purple-200 flex-shrink-0" />
+                <span className="text-xs font-semibold text-purple-800 leading-snug">
                   เปิดประตูการศึกษา สู่อนาคตไร้พรมแดน
                 </span>
               </div>
