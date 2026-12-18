@@ -2805,17 +2805,18 @@ textarea {
   }
   .site-footer {
     padding-top: 45px;
+    padding-bottom: 84px;
   }
   .footer-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 30px 22px;
-    padding-bottom: 32px;
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding-bottom: 24px;
   }
   .footer-brand {
     grid-column: 1 / -1;
   }
-  .footer-grid > div:last-child {
-    grid-column: 1 / -1;
+  .footer-grid > div:not(.footer-brand) {
+    display: none;
   }
   .footer-bottom {
     flex-direction: column;

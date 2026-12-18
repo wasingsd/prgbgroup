@@ -13,7 +13,7 @@ import {
   Truck,
   type LucideIcon,
 } from "lucide-react";
-import Mascot from "@/app/assets/images/mascot-telescope-box.png";
+import PrgbHeroPhoto from "@/app/assets/images/prgb-hero-photo.jpg";
 import LogoCargo from "@/app/assets/images/logo-cargo-new.png";
 import LogoTravel from "@/app/assets/images/logo-travel-new.png";
 import LogoEducation from "@/app/assets/images/logo-education.png";
@@ -161,14 +161,14 @@ export default function Home() {
           </div>
 
           <div className="lg:col-span-5 flex flex-col items-center">
-            <div className="relative w-72 h-72 sm:w-96 sm:h-96 rounded-3xl bg-gradient-to-br from-white via-red-50/40 to-amber-50/40 border border-red-100/70 shadow-[0_20px_50px_rgba(15,23,42,0.07)] flex items-center justify-center p-6">
+            <div className="relative w-full max-w-lg aspect-[4/3] rounded-3xl overflow-hidden border border-red-100/80 shadow-[0_20px_50px_rgba(15,23,42,0.12)]">
               <Image
-                src={Mascot}
-                alt="มาสคอต PR Global Group"
+                src={PrgbHeroPhoto}
+                alt="PR Global Group ขนส่งนำเข้า ท่องเที่ยว และศึกษาต่อต่างประเทศ"
                 fill
                 priority
-                sizes="(max-width: 1024px) 288px, 384px"
-                className="object-contain p-4"
+                sizes="(max-width: 1024px) 92vw, 40vw"
+                className="object-cover"
               />
             </div>
           </div>
